@@ -1,12 +1,26 @@
-# 2. The Mech Foundry (all proposed, drafted while the owner was away)
+# 2. The Mech Foundry (proposed unless marked decided)
 
 A factory under a hill that has never stopped. Every few days it finishes something and sends it out. The player finds out who it's
 still working for, then chooses what happens to the line.
 
-## Hooks
-- Odd mechs turn up near the colony, new and unpainted, and walk past without attacking.
-- A smith buys the player's scrap and won't say what the steel stamped with today's date came from.
-- The ground hums at the same hour every night.
+## How it's found (the trail)
+**Decided (owner, 2026-12-30):**
+1. A stray mech wanders into the colony's area. It's neutral, not hostile. After a time it breaks down, or the player kills it.
+2. Its remains turn out to be sending and receiving a signal from somewhere. A colonist extracts the transceiver.
+3. The transceiver is analyzed at a research bench, which gives three different locations with other mechs like it.
+4. At each location, at random, the mech is either working and has to be fought for its transceiver, or already broken down, and the
+   transceiver is extracted as before. Each one tells some of the story.
+5. Once three transceivers have been analyzed, the place they all signal to can be triangulated. That is the foundry.
+
+**Proposed:**
+- What the stray does before it breaks down hints at the truth: it stands at the edge of the map facing one way as if on guard (the last order), does
+  small jobs nobody asked for and waits to be thanked (the workers), or picks up loose steel and stacks it (building for itself).
+- Each location shows where that mech was going and why, so the three stories can be told apart before the foundry is reached.
+- Each analysis narrows a circle on the world map; the third closes it to one tile.
+- The locations don't run out: a broken transceiver can't be lost for good, so the trail can always be finished.
+- Killing the stray early makes the mechs at the three locations likelier to be hostile.
+
+**Open:** does the first transceiver count as one of the three (so one location can be skipped), or are all three locations needed?
 
 ## The feel
 Heat and rhythm. The line moves on a beat, and the whole place can be learned by ear: press, press, hiss, turn. Stopping it is the
@@ -45,6 +59,7 @@ Components, plasteel, one finished prototype weapon. Kept running by agreement, 
 - It makes a copy of something the player carried in.
 - The next customer arrives while the player is inside.
 - The serial numbers start with the number on one of the colony's own mechs.
+- (The three hooks first drafted here were replaced by the trail above.)
 
 ## Art needed
 Borrowed: the game's rusted machinery (`AncientLargeMechGestator`, `AncientCraneArm`, `AncientCraneColumn`, `AncientExcavator`, `AncientMachine`,
