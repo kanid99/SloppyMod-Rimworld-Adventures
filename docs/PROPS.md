@@ -27,18 +27,25 @@ Good dressing besides: floor signs (`VFEPD_LargeDecalWordMorgue`, `...WordHospit
 Placing one of its props charges the player silver (`VFEProps.Building_SubstractsSilver`). Set the public field `swappingMap` to
 true on the thing before spawning it, and it doesn't.
 
-## Other mods whose props may be used
-**Decided:** the owner allows dependencies on these. All need Vanilla Expanded Framework, and all support 1.7.
-- Furniture `VanillaExpanded.VFECore`: `Seat_Bench` (station), `Bed_Simple` (bunk rooms), `Misc_FileCabinet`, `Joy_Piano`,
-  `Joy_RouletteTable`, `Table_Royal*`, `VFE_RoyalLamp`, `VFE_DeskLamp`, old radios and computers.
-- Medical `VanillaExpanded.VFEMedical`: `Facility_IVDrip`, `Bed_OperatingTable`, `Bed_CryptoBed`, `Facility_VitalsCentre`,
-  `Facility_ResearchCounter`, `VFEM_Wall_Sterile`.
-- Production `VanillaExpanded.VFEProduction`: `VFE_DrugCabinet` and the other cabinets.
-- Security `VanillaExpanded.VFESecurity` (MIT): `VFES_BarbedWire`, `VFES_Trench`, `VFES_Dugout`, `VFES_AmmoCrate` for the Fort.
-- Spacer `VanillaExpanded.VFESpacer` and Power `VanillaExpanded.VFEPower` (nuclear plant for Reactor Zero, crematorium).
-**Proposed:** require the Framework, Furniture, Medical and Props and Decor; use the other four when installed.
-Real furniture gives real things: strip or lock what a player shouldn't get for free (advanced beds, vanometric cells).
+## Other mods whose textures may be used
+**Decided:** the mod defines its own objects (`SlopAdv_...`) and only borrows the look: `texPath` names a texture that belongs to
+one of these mods, which the game finds in any active mod. Nothing is copied, so the mod must be installed (a dependency).
+Because the objects are ours, they do nothing unless we say so: no silver charge, no free working furniture, and they can be
+dirty, broken, a clue, or taken apart for scraps.
+All need Vanilla Expanded Framework, and all support 1.7.
+- Furniture `VanillaExpanded.VFECore`: bench, simple bed (bunks), filing cabinet, piano, roulette table, royal furniture, lamps, radios.
+- Medical `VanillaExpanded.VFEMedical`: `Things/Facilities/MedicalDripStand`, `Things/Beds/OperatingTable/OperatingTable` (gurney),
+  `Things/Beds/CryptosleepSuspender/CryptosleepSuspender`, vitals controls, research counter, sterile wall.
+- Production `VanillaExpanded.VFEProduction`: drug cabinet and the other cabinets.
+- Security `VanillaExpanded.VFESecurity`: razor wire, trenches, ammo box.
+- Spacer `VanillaExpanded.VFESpacer`, Power `VanillaExpanded.VFEPower`: nuclear plant, crematorium.
+- Props and Decor, above.
+**Proposed:** require Furniture, Medical and Props and Decor; objects using the others are marked MayRequire and left out without them.
+Some of these mods hold two sets of textures (`Textures/NewThings` and `Textures/Things`): use the path their own current defs name,
+and check it at load, so an update that moves a file gives a warning and a stand-in, not a pink square.
 
 ## Drawing the rest
-Gemini draws them flat (style text in GEMINI_PROMPTS.md), then `Source/Art/cut_sheet.py` cuts the sheet up, turns blue-gray to
-gray and outlines to black, to match the game. Done: `Source/Art/vault_props/` (eight hospital and lab props, front view).
+**The owner found Gemini's props about 80% right.** The rest are drawn as vector shapes by `Source/Art/draw_props.py`, following rules
+measured from the real textures: neutral grays with a soft sheen, thin mid-gray edges inside, a flat darker strip for the front,
+one even black outline round the silhouette only. Output: `Source/Art/vault_props/` (front view so far).
+Gemini is still useful for ideas; `cut_sheet.py` cuts its sheets up.
