@@ -74,12 +74,22 @@ everyone met after that, can catch the plague, and there's no cure left but thos
 1. 8-20 days after they join, the first colonist falls ill. Care slows it and good care buys most of a year; nothing cures it.
 2. It spreads by sharing a room or a table. Visitors, traders and raiders who spend time on the map may take it with them.
 3. The world changes: sick caravans, settlements asking for help or closing their gates, raiders arriving weak and desperate.
+   **Decided:** every settlement that isn't the player's gets a timer. When it runs out, everyone there has died and the
+   settlement is gone. Selling them the gene for the cure stops the clock.
+   Proposed:
+   - The timers start when the plague first leaves the colony (a visitor, trader or raider goes home with it). Each settlement
+     draws 30-90 days, less for near ones and those the player trades with. Shown on the world map when a settlement is picked.
+   - One genepack (or, without Biotech, three doses of serum) saves one settlement, by caravan, shuttle or drop pod; sold, or
+     given for goodwill. Enemies will take it too, and it can make peace.
+   - A person can only give the gene every so often, so not everyone can be saved in time. That's the choice.
+   - A dead settlement leaves a ruin to explore, still catching, with its stores in it. A faction with none left is gone.
+   - Letters: a week before the end, and when it's over.
 4. Word gets out about who is immune. Raids come to kidnap them, not to burn the colony.
 5. The way out: take the gene from an immune person (gene extractor; for these people it always yields the immunity gene) and implant it.
    That cures and protects for good. Giving it to other factions earns a lot of goodwill, and selling it earns money and hatred.
 - Without Biotech: an operation draws serum from an immune person, one dose every 15 days, with the same effect for one person.
 - Safety: if every immune person is lost, a quest offers another way (another lab), so a game is never simply over.
-- Mod options: never, colony only, or the whole world.
+- Mod options: never, colony only, world gets sick, or world gets sick with settlement timers (default).
 
 ## Betrayal: comfort beside cruelty
 

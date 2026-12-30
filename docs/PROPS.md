@@ -12,4 +12,4 @@ lottery machine, bunting, white flag.
 **Not right:** furniture barricade, torn wall edge, glass cell front (whole, cracked, broken), camera, stopped clock, group portrait,
 helmet rack, caged rock.
 
-Each is wanted old and worn, from the front, side and back where it isn't the same all round.
+Prompts: GEMINI_PROMPTS.md. Each is wanted old and worn, from the front, side and back where it isn't the same all round.
