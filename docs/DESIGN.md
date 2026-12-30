@@ -1,0 +1,26 @@
+# Design
+
+**Decided** means the owner asked for it or agreed to it. **Proposed** means suggested and not yet confirmed. No code yet.
+
+## Decided
+
+- A mod of its own that generates random adventures: designed dungeons, ruins, landmarks, caves and caverns.
+- Themes mostly fit RimWorld, with fantasy, hard sci-fi and horror among them.
+- Themes are designed one at a time.
+- Medical Solutions' artwork may be used as props in ruins.
+
+## Proposed: how an adventure is made
+
+- Five rolls that must fit together: hook, place, story (the truth), goal, twist.
+- Hand-designed rooms joined by rules: entrance, early rooms, a locked way on with its key elsewhere, side rooms, boss,
+  treasure, and a short way out.
+- Built on the game's own systems: LayoutRoomDef and PrefabDef for rooms, pocket maps and MapPortal for levels,
+  CompHackable for consoles, SignalAction and RectTrigger for events, LandmarkDef for the world map.
+
+## Themes
+
+1. Sealed Vault (first draft: themes/01-sealed-vault.md)  2. Mech Foundry  3. Hive Cathedral  4. The Last Broadcast
+5. Pirate King's Hoard  6. The Fallen Noble  7. Toxic Works  8. Crypt of the First King  9. The Dragon's Mountain
+10. The Sunken Temple  11. The Witch's Wood  12. Dwarfhold  13. The Living Labyrinth  14. The Archotech Oracle
+15. Derelict Station  16. Generation Ship  17. The Clone Lab  18. Reactor Zero  19. The Quiet AI  20. Frozen Expedition
+21. The Asylum  22. Flesh Below  23. The Perfect Village  24. Lights Out  25. The Other Expedition

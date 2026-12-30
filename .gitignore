@@ -1,0 +1,7 @@
+Assemblies/*
+!Assemblies/Adventures.dll
+dist/
+obj/
+bin/
+*.user
+__pycache__/
