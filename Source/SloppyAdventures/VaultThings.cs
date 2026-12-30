@@ -305,6 +305,12 @@ namespace SloppyAdventures
             List<Pawn> woken = innerContainer.OfType<Pawn>().ToList();
             base.EjectContents();
             GameComponent_Sleepers.Track(woken);
+            foreach (Pawn p in woken)
+                if (!p.Dead && p.health.hediffSet.HasHediff(HediffDefOf.Plague) && !p.health.hediffSet.HasHediff(AdvDefOf.SlopAdv_FeverWeakness))
+                {
+                    p.health.AddHediff(AdvDefOf.SlopAdv_FeverWeakness);
+                    Messages.Message("SlopAdv_WokeIll".Translate(p.Named("PAWN")), p, MessageTypeDefOf.NegativeEvent);
+                }
         }
 
         public override string GetInspectString()

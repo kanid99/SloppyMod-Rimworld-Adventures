@@ -96,6 +96,9 @@ namespace SloppyAdventures
         static bool Gone(Sleeper s)
         {
             Pawn p = s.pawn;
+            // Somebody still weak is kept on the list, whoever they belong to now.
+            if (p != null && !p.Dead && !p.Destroyed && p.health.hediffSet.HasHediff(AdvDefOf.SlopAdv_FeverWeakness))
+                return false;
             return p == null || p.Dead || p.Destroyed || p.Faction == null || p.Faction == Faction.OfPlayer || p.IsPrisoner || p.IsSlave || p.MapHeld == null
                 || p.HostileTo(Faction.OfPlayer);
         }
@@ -124,6 +127,13 @@ namespace SloppyAdventures
             }
             if (people.Count == 0)
                 return;
+            // Also for those who have joined since.
+            foreach (Sleeper s in people)
+            {
+                Hediff weak = s.pawn == null || s.pawn.Dead ? null : s.pawn.health.hediffSet.GetFirstHediffOfDef(AdvDefOf.SlopAdv_FeverWeakness);
+                if (weak != null && (!s.pawn.health.hediffSet.HasHediff(HediffDefOf.Plague) || s.pawn.health.immunity.GetImmunity(HediffDefOf.Plague) >= 0.6f))
+                    s.pawn.health.RemoveHediff(weak);
+            }
             people.RemoveAll(Gone);
             foreach (Sleeper s in people)
             {
@@ -133,7 +143,7 @@ namespace SloppyAdventures
                     s.helped = true;
                 if (p.health.hediffSet.hediffs.Exists(h => h.IsTended()))
                     s.helped = true;
-                if (!Ready(p))
+                if (!Ready(p) || p.Faction != Folk())
                 {
                     s.up = -1;
                     continue;

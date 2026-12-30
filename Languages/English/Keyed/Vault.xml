@@ -48,6 +48,8 @@
   <SlopAdv_CaughtLabel>Plague: {PAWN_nameDef}</SlopAdv_CaughtLabel>
   <SlopAdv_CaughtText>{PAWN_nameDef} has caught plague in the vault. {PAWN_pronoun} needs rest and good medicine.</SlopAdv_CaughtText>
 
+  <SlopAdv_WokeIll>{PAWN_nameDef} has plague and can't stand. Make a bed or a sleeping spot, then rescue {PAWN_objective} to it.</SlopAdv_WokeIll>
+
   <SlopAdv_JoinLabel>Sleepers want to join</SlopAdv_JoinLabel>
   <SlopAdv_JoinText>There's nothing left of the world these people went to sleep in. They ask if they can come with you:\n\n{0}\n\nIf you don't answer within two days they'll go their own way.</SlopAdv_JoinText>
   <SlopAdv_JoinYes>Take them in</SlopAdv_JoinYes>

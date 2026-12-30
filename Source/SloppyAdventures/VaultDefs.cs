@@ -113,6 +113,7 @@ namespace SloppyAdventures
         public static SitePartDef SlopAdv_SealedVault;
         public static FactionDef SlopAdv_Sleepers;
         public static PawnKindDef SlopAdv_Sleeper;
+        public static HediffDef SlopAdv_FeverWeakness;
 
         static AdvDefOf()
         {

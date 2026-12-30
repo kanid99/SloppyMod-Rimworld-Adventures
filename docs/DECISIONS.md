@@ -22,3 +22,6 @@ Decisions Claude made alone while the owner was away (2026-12-30, from 16:14). S
 13. **Own medicine cabinet drawn** instead of borrowing one from the Production module, so that mod isn't needed.
 14. **"Not right" and "Betrayal" are offered as answers** though only the hospital exists, so for now "a sickness" is always right. It stops being obvious with the
     next vaults.
+15. **The ill wake too weak to stand** (new: "fever weakness"), so they can be rescued to a bed or sleeping spot and treated. Before this, a sick stranger still on
+    their feet couldn't be put to bed at all. It passes once immunity reaches 60%.
+16. **Sleepers never die by the game's hidden "dead when downed" roll,** which would have killed some of them the moment they woke. Plague can still kill them.
