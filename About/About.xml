@@ -3,13 +3,41 @@
   <name>SloppyMods Adventures</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.adventures</packageId>
-  <modVersion>0.9.11</modVersion>
+  <modVersion>0.9.12</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Build 0.9.11
+  <modDependencies>
+    <li>
+      <packageId>Ludeon.RimWorld.Odyssey</packageId>
+      <displayName>Odyssey</displayName>
+      <steamWorkshopUrl>https://store.steampowered.com/app/3022790/RimWorld__Odyssey/</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>VanillaExpanded.VFECore</packageId>
+      <displayName>Vanilla Furniture Expanded</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/1718190143</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>VanillaExpanded.VFEMedical</packageId>
+      <displayName>Vanilla Furniture Expanded - Medical Module</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/1718191613</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>VanillaExpanded.VFEPropsandDecor</packageId>
+      <displayName>Vanilla Furniture Expanded - Props and Decor</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2102143149</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>VanillaExpanded.VFECore</li>
+    <li>VanillaExpanded.VFEMedical</li>
+    <li>VanillaExpanded.VFEPropsandDecor</li>
+  </loadAfter>
+  <description>Build 0.9.12
 
 Random adventures with designed dungeons, ruins, caverns and landmarks, each with a story to work out.
 
-In development: this build is the plan, and adds nothing to the game yet.</description>
+In development. The first adventure is in: The Sealed Vault, an old shelter whose door was welded shut from the outside.</description>
 </ModMetaData>

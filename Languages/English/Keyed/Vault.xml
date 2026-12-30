@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 0 doctor, 1 mother, 2 child, 3 everyone who is ill, 4 warden, 5 dead in the wards -->
+  <SlopAdv_Clue_Admissions>Three columns: GREEN - well. AMBER - not sure yet. RED - ill.\n\nMost names moved from the first column to the last, one line at a time. The last family to be let in is ringed twice: {1}, and {2}. Beside {1}'s name it says RED, but it has been written over something else, in a different hand.\n\nAt the bottom, very neatly: "No more admissions. Dr. {0}."</SlopAdv_Clue_Admissions>
+  <SlopAdv_Clue_Safe>Behind the medicine is a folded note.\n\n"I have told the others there is none left. There are a dozen doses. That's enough for half of the people who will need it, and I won't be the one who chooses which half while they stand and look at me.\n\nCold stops it. It doesn't cure it. If they sleep, then whoever wakes them can choose, and will have more than I have.\n\nDr. {0}"</SlopAdv_Clue_Safe>
+  <SlopAdv_Clue_WardDiary>Marks in fives cover the first pages. Then:\n\n"They say the chain is for our own good. {4} came to the glass and cried, so I believe him.\n\nWe were forty in here. Now we're enough to share the blankets.\n\nThey have all gone to sleep out there. It's quiet. I can't hear the machines any more. If anybody reads this, don't be angry with them. I would have done it too."</SlopAdv_Clue_WardDiary>
+  <SlopAdv_Clue_MorgueLedger>Every line is the same but for the name and the hour: "Fever. Fever. Fever."\n\nNobody was shot, and nobody was stabbed. The last pages have no names, only counts. After the last count somebody wrote: "No room. Use the corridor."</SlopAdv_Clue_MorgueLedger>
+  <SlopAdv_Clue_WardenDesk>The doctor's chart, in small square writing:\n"Never mind the tags. The ones who carry it are {3}. {1} is well. She changed her tag with the child's, so that {2} would be woken with the healthy ones. I saw it and said nothing. Whoever you are: wake {2} with medicine in your hand."\n\nThe warden's log, last entry:\n"All twelve are under, sick and well together, because none of us could bear to sort them. I'm taking the torch and going out the front. If the door can be opened from outside, somebody will open it too soon. I had a cough this morning. {4}."</SlopAdv_Clue_WardenDesk>
+
+  <SlopAdv_Tag_Green>Tag: green (well)</SlopAdv_Tag_Green>
+  <SlopAdv_Tag_Amber>Tag: amber (not sure)</SlopAdv_Tag_Amber>
+  <SlopAdv_Tag_Red>Tag: red (ill)</SlopAdv_Tag_Red>
+  <SlopAdv_NamePlate>Name plate: {0}</SlopAdv_NamePlate>
+
+  <SlopAdv_Know_Nothing>You don't know why they were sealed in. (Clues: {0} of 5)</SlopAdv_Know_Nothing>
+  <SlopAdv_Know_Theory>You know enough for a theory. (Clues: {0} of 5)</SlopAdv_Know_Theory>
+  <SlopAdv_Know_Solved>You know why they were sealed in.</SlopAdv_Know_Solved>
+  <SlopAdv_Know_Wrong>Your theory didn't hold up.</SlopAdv_Know_Wrong>
+
+  <SlopAdv_EnoughClues>That's enough clues for a theory. Select a clue or a casket and choose "What happened here?"</SlopAdv_EnoughClues>
+  <SlopAdv_AskLabel>What happened here?</SlopAdv_AskLabel>
+  <SlopAdv_AskDesc>Say what you think happened in this vault. You only get one try. If you're right, your people learn something from it that helps the research they're doing.</SlopAdv_AskDesc>
+  <SlopAdv_MoreClues>You've found {0} clues, and need at least {1}.</SlopAdv_MoreClues>
+  <SlopAdv_Ask>Your people compare what they've found ({0} of 5 clues). Why was the door welded shut from the outside?\n\nYou only get one try.</SlopAdv_Ask>
+  <SlopAdv_Story_Quarantine>To keep a sickness in.</SlopAdv_Story_Quarantine>
+  <SlopAdv_Story_Betrayal>For revenge: the sleepers shut other people out.</SlopAdv_Story_Betrayal>
+  <SlopAdv_Story_NotRight>Because one of the sleepers isn't what they seem.</SlopAdv_Story_NotRight>
+  <SlopAdv_NotYet>We're not sure yet.</SlopAdv_NotYet>
+  <SlopAdv_WrongLabel>It doesn't fit</SlopAdv_WrongLabel>
+  <SlopAdv_WrongText>The longer your people talk it over, the less it fits what they saw. Nobody is sure of anything now, and there's nothing here that would settle it.\n\nThe sleepers can still be woken, or left.</SlopAdv_WrongText>
+  <SlopAdv_RightLabel>The truth about the vault</SlopAdv_RightLabel>
+  <SlopAdv_Right_Quarantine>It was plague. Dr. {1} found that cryptosleep stops it but doesn't cure it, so everybody went under, sick and well together. Then {0} went outside, welded the door shut and died beside it, so that nobody would open it too soon.\n\nSome of the people in the caskets are still ill. They need beds and medicine the moment they wake.</SlopAdv_Right_Quarantine>
+  <SlopAdv_Research>The notes also hold something you can use: {0} points toward {1}.</SlopAdv_Research>
+  <SlopAdv_ResearchSaved>The notes also hold something you can use. It will help with whatever your people research next.</SlopAdv_ResearchSaved>
+
+  <SlopAdv_ReadAgain>Read again</SlopAdv_ReadAgain>
+  <SlopAdv_ReadAgainDesc>Read this clue again.</SlopAdv_ReadAgainDesc>
+  <SlopAdv_NeedsSkill>needs {0} {1}</SlopAdv_NeedsSkill>
+  <SlopAdv_NoPower>No power.</SlopAdv_NoPower>
+  <SlopAdv_GeneratorOff>Not running. Starting it lights the vault and opens the sealed door, and wakes the vault's machines.</SlopAdv_GeneratorOff>
+  <SlopAdv_GeneratorOn>Running.</SlopAdv_GeneratorOn>
+  <SlopAdv_PowerLabel>Power restored</SlopAdv_PowerLabel>
+  <SlopAdv_PowerText>The lamps come on one after another, all the way down the corridor, and the sealed door unlocks.</SlopAdv_PowerText>
+  <SlopAdv_PowerTextMachines>The lamps come on one after another, all the way down the corridor, and the sealed door unlocks.\n\nDeeper in, something heavy stands up. The vault's machines still have their orders: nobody leaves the wards.</SlopAdv_PowerTextMachines>
+  <SlopAdv_FoulLabel>Contaminated ward</SlopAdv_FoulLabel>
+  <SlopAdv_FoulText>{PAWN_nameDef} has walked into a ward where the plague was never cleaned up. The longer people stay in this filth, the more likely they are to catch it.\n\nTo make it safe, mark the room as home area and have it cleaned.</SlopAdv_FoulText>
+  <SlopAdv_CaughtLabel>Plague: {PAWN_nameDef}</SlopAdv_CaughtLabel>
+  <SlopAdv_CaughtText>{PAWN_nameDef} has caught plague in the vault. {PAWN_pronoun} needs rest and good medicine.</SlopAdv_CaughtText>
+
+  <SlopAdv_JoinLabel>Sleepers want to join</SlopAdv_JoinLabel>
+  <SlopAdv_JoinText>There's nothing left of the world these people went to sleep in. They ask if they can come with you:\n\n{0}\n\nIf you don't answer within two days they'll go their own way.</SlopAdv_JoinText>
+  <SlopAdv_JoinYes>Take them in</SlopAdv_JoinYes>
+  <SlopAdv_JoinNo>Turn them away</SlopAdv_JoinNo>
+  <SlopAdv_SleepersLeave>{0} of the vault's sleepers have made up their minds and are leaving.</SlopAdv_SleepersLeave>
+</LanguageData>

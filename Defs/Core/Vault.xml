@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where vaults come from: the quest, the site, the map below, and the people in it. -->
+<Defs>
+
+  <QuestScriptDef>
+    <defName>SlopAdv_Quest_SealedVault</defName>
+    <rootSelectionWeight>0.8</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->The [adj] Vault</li>
+        <li>questName->The Vault with the [adj] Door</li>
+        <li>adj->Sealed</li>
+        <li>adj->Welded</li>
+        <li>adj->Silent</li>
+        <li>adj->Forgotten</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->[hook]\n\nIt's an old shelter vault. The people in it went into cryptosleep and were never woken. Its door was welded shut, and whoever did it was standing on the outside.\n\nGo and find out why, then decide what to do about the sleepers. The place can be reached for [days] days.\n\nBring medicine, somebody who can read a chart, and somebody who can cut steel.</li>
+        <li>hook->A trader's guard sells [colony] a map for the price of a meal. A square is drawn on it, and under it: "do not open".</li>
+        <li>hook->A scan picks up a faint, steady power source under the ground nearby. Whatever it is should have run down centuries ago.</li>
+        <li>hook->A dying drifter is found with a vault keycard round his neck and a list of names in his pocket. All of them are crossed out but twelve.</li>
+        <li>colony->your people</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="SloppyAdventures.QuestNode_Root_SealedVault" />
+  </QuestScriptDef>
+
+  <SitePartDef>
+    <defName>SlopAdv_SealedVault</defName>
+    <label>sealed vault</label>
+    <description>An old shelter vault, its door welded shut from the outside.</description>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/AncientComplex</expandingIconTexture>
+    <approachOrderString>Investigate {0}</approachOrderString>
+    <approachingReportString>Investigating {0}.</approachingReportString>
+    <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
+    <arrivedLetter>A low concrete block with one steel door. Bags and chairs are strewn in front of it, as if people had waited there. Somebody lies beside the door.\n\nRight-click the door with a colonist to cut it open.</arrivedLetter>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <tags>
+      <li>SlopAdv_SealedVault</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>SlopAdv_VaultEntrance</defName>
+    <linkWithSite>SlopAdv_SealedVault</linkWithSite>
+    <order>470</order>
+    <genStep Class="SloppyAdventures.GenStep_VaultEntrance" />
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>SlopAdv_BuildVault</defName>
+    <order>1000</order>
+    <genStep Class="SloppyAdventures.GenStep_Vault" />
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>SlopAdv_VaultMap</defName>
+    <label>sealed vault</label>
+    <isUnderground>true</isUnderground>
+    <disableCallAid>true</disableCallAid>
+    <pocketMapProperties>
+      <biome>Underground</biome>
+      <temperature>12</temperature>
+      <canBeCleaned>true</canBeCleaned>
+    </pocketMapProperties>
+    <genSteps>
+      <li>ElevationFertility</li>
+      <li>Underground_RocksFromGrid</li>
+      <li>Terrain</li>
+      <li>SlopAdv_BuildVault</li>
+      <li>Fog</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <JobDef>
+    <defName>SlopAdv_VaultTask</defName>
+    <driverClass>SloppyAdventures.JobDriver_VaultTask</driverClass>
+    <reportString>working on TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <DutyDef>
+    <defName>SlopAdv_StayClose</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_SelfTend" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>SatisfyBasicNeeds</treeDef>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>6</wanderRadius>
+          <locomotionUrgencyOutsideRadius>Walk</locomotionUrgencyOutsideRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <FactionDef ParentName="FactionBase">
+    <defName>SlopAdv_Sleepers</defName>
+    <label>vault sleepers</label>
+    <description>People who went to sleep in a vault long ago. Whoever they belonged to is gone.</description>
+    <pawnSingular>sleeper</pawnSingular>
+    <pawnsPlural>sleepers</pawnsPlural>
+    <categoryTag>SlopAdv_Sleepers</categoryTag>
+    <fixedName>Vault sleepers</fixedName>
+    <hidden>true</hidden>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <canGenerateQuestSites>false</canGenerateQuestSites>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <raidsForbidden>true</raidsForbidden>
+    <rescueesCanJoin>true</rescueesCanJoin>
+    <autoFlee>false</autoFlee>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <leaderTitle>speaker</leaderTitle>
+    <techLevel>Spacer</techLevel>
+    <factionIconPath>World/WorldObjects/Expanding/Sites/DownedRefugee</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <basicMemberKind>SlopAdv_Sleeper</basicMemberKind>
+    <colorSpectrum>
+      <li>(0.55, 0.65, 0.70)</li>
+    </colorSpectrum>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Offworld</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+  </FactionDef>
+
+  <PawnKindDef>
+    <defName>SlopAdv_Sleeper</defName>
+    <label>sleeper</label>
+    <labelPlural>sleepers</labelPlural>
+    <race>Human</race>
+    <defaultFactionDef>SlopAdv_Sleepers</defaultFactionDef>
+    <combatPower>30</combatPower>
+    <isFighter>false</isFighter>
+    <backstoryCryptosleepCommonality>1</backstoryCryptosleepCommonality>
+    <apparelMoney>120~350</apparelMoney>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+    <itemQuality>Normal</itemQuality>
+    <initialWillRange>1~3</initialWillRange>
+    <initialResistanceRange>8~14</initialResistanceRange>
+  </PawnKindDef>
+</Defs>

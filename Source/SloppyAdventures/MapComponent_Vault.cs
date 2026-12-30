@@ -1,0 +1,287 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+using Verse.AI.Group;
+
+namespace SloppyAdventures
+{
+    public static class Vault
+    {
+        /// <summary>What may have happened in a vault. The clues say which.</summary>
+        public static readonly string[] Stories = { "Quarantine", "Betrayal", "NotRight" };
+        public const int CluesNeeded = 3;
+
+        public static MapComponent_Vault At(Thing t)
+        {
+            Map map = t == null ? null : t.MapHeld;
+            MapComponent_Vault s = map == null ? null : map.GetComponent<MapComponent_Vault>();
+            return s == null || s.vault == null ? null : s;
+        }
+
+        public static void PutDoor(ThingDef def, IntVec3 c, Map map)
+        {
+            GenSpawn.Spawn(ThingMaker.MakeThing(def, def.MadeFromStuff ? ThingDefOf.Steel : null), c, map);
+        }
+    }
+
+    /// <summary>Everything one vault remembers. Every map has one of these; on maps that aren't vaults it does nothing.</summary>
+    public class MapComponent_Vault : MapComponent
+    {
+        public VaultDef vault;
+        public Building_VaultHatch hatch;
+        public IntVec3 origin;
+        public bool power, solved, guessed, warned;
+        public int dead;
+        public List<string> clues = new List<string>();
+        public List<Lord> machines = new List<Lord>();
+        /// <summary>Only while the vault is being made: the people, the colour of each one's tag, and who is really ill.</summary>
+        readonly List<Pawn> people = new List<Pawn>(), sick = new List<Pawn>();
+        readonly List<string> tags = new List<string>();
+        /// <summary>For the clues, which outlast the people: names, and everybody who came in ill.</summary>
+        public string warden, doctorName, motherName, childName, illNames;
+        List<Pawn> waiting;
+        HashSet<IntVec3> foul;
+
+        public MapComponent_Vault(Map map) : base(map)
+        {
+        }
+
+        public IntVec3 Cell(int x, int y)
+        {
+            return new IntVec3(origin.x + x, 0, origin.z + vault.size.z - 1 - y);
+        }
+
+        public CellRect Area(VaultRoom r)
+        {
+            IntVec3 low = Cell(r[0], r[1] + r[3] - 1);
+            return new CellRect(low.x, low.z, r[2], r[3]);
+        }
+
+        // ---------------------------------------------------------------- the sleepers
+
+        public void MakePeople()
+        {
+            warden = NameOnly();
+            Pawn doctor = null, mother, child;
+            Faction folk = GameComponent_Sleepers.Folk();
+            for (int n = 0; n < 12 && (doctor == null || doctor.WorkTagIsDisabled(WorkTags.Caring)); n++)
+                doctor = Make(folk);
+            SkillRecord medicine = doctor.skills.GetSkill(SkillDefOf.Medicine);
+            medicine.Level = Mathf.Max(medicine.Level, Rand.RangeInclusive(12, 16));
+            medicine.passion = Passion.Major;
+            Add(doctor, "Green", false);
+            mother = Make(folk, Gender.Female, Rand.Range(31f, 42f));
+            NameTriple name = mother.Name as NameTriple;
+            string family = name != null ? name.Last : null;
+            child = ModsConfig.BiotechActive ? Make(folk, null, Rand.Range(7f, 11f), family, DevelopmentalStage.Child)
+                : Make(folk, null, Rand.Range(16f, 18f), family);
+            child.relations.AddDirectRelation(PawnRelationDefOf.Parent, mother);
+            // She swapped their tags, so that her child would be woken with the well ones.
+            Add(mother, "Red", false);
+            Add(child, "Green", true);
+            for (int n = 3; n < vault.sleepers; n++)
+                Add(Make(folk), n % 3 == 0 ? "Red" : n % 3 == 1 ? "Amber" : "Green", n % 3 == 0 || n == 4);
+            doctorName = doctor.Name.ToStringFull;
+            motherName = mother.Name.ToStringFull;
+            childName = child.Name.ToStringFull;
+            illNames = sick.Select(p => p.Name.ToStringFull).ToCommaList(true);
+            waiting = people.InRandomOrder().ToList();
+        }
+
+        static string NameOnly()
+        {
+            NameTriple n = PawnBioAndNameGenerator.GeneratePawnName(PawnGenerator.GeneratePawn(PawnKindDefOf.Villager)) as NameTriple;
+            return n != null ? n.First + " " + n.Last : "Hollis Brandt";
+        }
+
+        static Pawn Make(Faction folk, Gender? gender = null, float? age = null, string last = null, DevelopmentalStage stage = DevelopmentalStage.Adult)
+        {
+            float years = age ?? Rand.Range(19f, 62f);
+            return PawnGenerator.GeneratePawn(new PawnGenerationRequest(AdvDefOf.SlopAdv_Sleeper, folk, forceGenerateNewPawn: true, canGeneratePawnRelations: false,
+                certainlyBeenInCryptosleep: true, fixedBiologicalAge: years, fixedChronologicalAge: years + Rand.Range(180f, 420f), fixedGender: gender,
+                fixedLastName: last, developmentalStages: stage, forceRecruitable: true));
+        }
+
+        void Add(Pawn p, string tag, bool ill)
+        {
+            // They were scanned on the way in: nobody has anything else the matter.
+            foreach (Hediff h in p.health.hediffSet.hediffs.Where(x => x.def == HediffDefOf.Plague).ToList())
+                p.health.RemoveHediff(h);
+            people.Add(p);
+            tags.Add(tag);
+            if (!ill)
+                return;
+            sick.Add(p);
+            p.health.AddHediff(HediffDefOf.Plague).Severity = Rand.Range(0.12f, 0.26f);
+        }
+
+        public void Fill(Building_SleeperCasket casket)
+        {
+            if (waiting.NullOrEmpty())
+                return;
+            Pawn p = waiting.Pop();
+            casket.TryAcceptThing(p, false);
+            casket.tag = tags[people.IndexOf(p)];
+        }
+
+        // ---------------------------------------------------------------- clues
+
+        public string ClueText(string key)
+        {
+            return ("SlopAdv_Clue_" + key).Translate(doctorName, motherName, childName, illNames, warden, dead);
+        }
+
+        public void Found(string key)
+        {
+            if (clues.Contains(key))
+                return;
+            clues.Add(key);
+            if (clues.Count == Vault.CluesNeeded && !guessed)
+                Messages.Message("SlopAdv_EnoughClues".Translate(), MessageTypeDefOf.PositiveEvent);
+        }
+
+        public string Knowledge
+        {
+            get
+            {
+                return (solved ? "SlopAdv_Know_Solved" : guessed ? "SlopAdv_Know_Wrong" : clues.Count >= Vault.CluesNeeded ? "SlopAdv_Know_Theory" : "SlopAdv_Know_Nothing")
+                    .Translate(clues.Count);
+            }
+        }
+
+        public void Ask()
+        {
+            DiaNode node = new DiaNode("SlopAdv_Ask".Translate(clues.Count));
+            foreach (string story in Vault.Stories)
+            {
+                string s = story;
+                DiaOption o = new DiaOption(("SlopAdv_Story_" + s).Translate()) { resolveTree = true };
+                o.action = () => Answer(s);
+                node.options.Add(o);
+            }
+            node.options.Add(new DiaOption("SlopAdv_NotYet".Translate()) { resolveTree = true });
+            Find.WindowStack.Add(new Dialog_NodeTree(node, true, false, "SlopAdv_AskLabel".Translate()));
+        }
+
+        void Answer(string story)
+        {
+            if (guessed)
+                return;
+            guessed = true;
+            solved = story == vault.story;
+            if (!solved)
+            {
+                Find.LetterStack.ReceiveLetter("SlopAdv_WrongLabel".Translate(), "SlopAdv_WrongText".Translate(), LetterDefOf.NeutralEvent);
+                return;
+            }
+            string learned = GameComponent_Sleepers.GiveResearch(Rand.Range(0.1f, 0.3f));
+            Find.LetterStack.ReceiveLetter("SlopAdv_RightLabel".Translate(), ("SlopAdv_Right_" + story).Translate(warden, doctorName) + "\n\n" + learned, LetterDefOf.PositiveEvent);
+            Site site = hatch == null || hatch.Map == null ? null : hatch.Map.Parent as Site;
+            if (site != null)
+                QuestUtility.SendQuestTargetSignals(site.questTags, "VaultSolved", site.Named("SUBJECT"));
+        }
+
+        // ---------------------------------------------------------------- power and plague
+
+        public void PowerOn()
+        {
+            if (power)
+                return;
+            power = true;
+            foreach (Building b in map.listerThings.AllThings.OfType<Building>().ToList())
+            {
+                if (!b.Spawned)
+                    continue;
+                CompBarrier door = b.GetComp<CompBarrier>();
+                if (door != null && door.Props.opensWithPower)
+                    door.Open(null);
+                else if (b.GetComp<CompVaultLight>() != null)
+                    b.BroadcastCompSignal("PowerTurnedOn");
+            }
+            bool woke = false;
+            foreach (Lord lord in machines)
+            {
+                if (lord == null || !map.lordManager.lords.Contains(lord) || lord.ownedPawns.Count == 0)
+                    continue;
+                woke = true;
+                foreach (Pawn p in lord.ownedPawns.ToList())
+                {
+                    CompCanBeDormant sleep = p.GetComp<CompCanBeDormant>();
+                    if (sleep != null)
+                        sleep.WakeUp();
+                }
+                lord.Notify_DormancyWakeup();
+            }
+            Find.LetterStack.ReceiveLetter("SlopAdv_PowerLabel".Translate(), (woke ? "SlopAdv_PowerTextMachines" : "SlopAdv_PowerText").Translate(),
+                woke ? LetterDefOf.ThreatSmall : LetterDefOf.NeutralEvent);
+        }
+
+        public override void MapComponentTick()
+        {
+            if (vault == null || Find.TickManager.TicksGame % 250 != 0)
+                return;
+            if (foul == null)
+            {
+                foul = new HashSet<IntVec3>();
+                foreach (VaultRoom r in vault.rooms)
+                    if (r.contaminated)
+                        foul.UnionWith(Area(r));
+            }
+            List<Pawn> all = map.mapPawns.AllPawnsSpawned.ToList();
+            foreach (Pawn p in all)
+            {
+                if (!p.RaceProps.Humanlike || !p.RaceProps.IsFlesh || p.health.hediffSet.HasHediff(HediffDefOf.Plague))
+                    continue;
+                float risk = 0f;
+                if (foul.Contains(p.Position))
+                {
+                    if (!warned && p.IsColonist)
+                    {
+                        warned = true;
+                        Find.LetterStack.ReceiveLetter("SlopAdv_FoulLabel".Translate(), "SlopAdv_FoulText".Translate(p.Named("PAWN")), LetterDefOf.NegativeEvent, p);
+                    }
+                    int filth = GenRadial.RadialCellsAround(p.Position, 3.9f, true).Where(c => c.InBounds(map)).SelectMany(c => c.GetThingList(map))
+                        .Count(t => t.def == ThingDefOf.Filth_Vomit || t.def == ThingDefOf.Filth_CorpseBile);
+                    risk = Mathf.Min(filth, 6) * 0.0012f;
+                }
+                if (all.Exists(o => o != p && o.Position.InHorDistOf(p.Position, 2.9f) && o.health.hediffSet.HasHediff(HediffDefOf.Plague)))
+                    risk += 0.0015f;
+                if (risk <= 0f || !Rand.Chance(risk * p.health.immunity.DiseaseContractChanceFactor(HediffDefOf.Plague)))
+                    continue;
+                p.health.AddHediff(HediffDefOf.Plague);
+                if (p.Faction == Faction.OfPlayer)
+                    Find.LetterStack.ReceiveLetter("SlopAdv_CaughtLabel".Translate(p.Named("PAWN")), "SlopAdv_CaughtText".Translate(p.Named("PAWN")), LetterDefOf.NegativeEvent, p);
+            }
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_Defs.Look(ref vault, "vault");
+            if (vault == null)
+                return;
+            if (Scribe.mode == LoadSaveMode.Saving)
+                machines.RemoveAll(l => l == null || !map.lordManager.lords.Contains(l));
+            Scribe_References.Look(ref hatch, "hatch");
+            Scribe_Values.Look(ref origin, "origin");
+            Scribe_Values.Look(ref power, "power");
+            Scribe_Values.Look(ref solved, "solved");
+            Scribe_Values.Look(ref guessed, "guessed");
+            Scribe_Values.Look(ref warned, "warned");
+            Scribe_Values.Look(ref dead, "dead");
+            Scribe_Values.Look(ref warden, "warden");
+            Scribe_Collections.Look(ref clues, "clues", LookMode.Value);
+            Scribe_Collections.Look(ref machines, "machines", LookMode.Reference);
+            Scribe_Values.Look(ref illNames, "illNames");
+            Scribe_Values.Look(ref doctorName, "doctorName");
+            Scribe_Values.Look(ref motherName, "motherName");
+            Scribe_Values.Look(ref childName, "childName");
+            if (Scribe.mode != LoadSaveMode.PostLoadInit)
+                return;
+            clues = clues ?? new List<string>();
+            machines = machines ?? new List<Lord>();
+        }
+    }
+}

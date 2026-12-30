@@ -8,3 +8,17 @@ Decisions Claude made alone while the owner was away (2026-12-30, from 16:14). S
    figures in the portrait. Not taken: removing the portrait's people, the mural's picture or the glass on the floor, since they carry the story.
 3. **Clean versions** of 14 props (`vault_props/clean`), for the spotless half of The Twins.
 4. **Build before more designing.** The Plague Hospital is first; Mech Foundry waits.
+5. **One level, not three.** The hospital is a single 62x38 floor below a small entrance, with no lift or Sentinel yet. Get one vault playable first.
+6. **Getting in:** the welded door is cut (Construction) or broken down. No keycard yet.
+7. **Power is a choice.** Generator on: light, sealed door opens, mechs in Ward B, the morgue and the sleepers' hall wake. Off: force the door
+   (Construction 4, slow), in the dark, and the machines sleep on unless disturbed.
+8. **Three clues before you can answer, and one try.** Right: 10-30% of the current research project (kept for the next one if none is chosen). Wrong:
+   nothing, but the sleepers can still be woken.
+9. **Six of twelve are ill** (mild plague, already begun). The mother and child swapped tags; only the warden's desk says so. The safe holds 9-13 medicine.
+10. **Joining:** 25%, +30% if anyone was treated, +35% for the doctor's family group. Families decide together, 6-18 hours after they're on their feet and well.
+    They never ask while they still have plague.
+11. **Catching plague:** a small chance over time in Ward B and the morgue while vomit and corpse filth are close by, or next to someone ill. Masks don't matter yet.
+12. **How often:** the quest weighs 0.8 (an ancient complex is 1.0), from 300 points, 4-14 tiles away, open for 25 days.
+13. **Own medicine cabinet drawn** instead of borrowing one from the Production module, so that mod isn't needed.
+14. **"Not right" and "Betrayal" are offered as answers** though only the hospital exists, so for now "a sickness" is always right. It stops being obvious with the
+    next vaults.
