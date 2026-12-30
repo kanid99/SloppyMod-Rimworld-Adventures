@@ -24,13 +24,15 @@ still working for, then chooses what happens to the line.
 giving it orders. In failing, the mechanitor becomes linked to the signal themselves, and that leads straight to the foundry: no other mechs, locations or
 transceivers are needed. It only works on the first stray, while it's still running.
 
+- The story comes through the link: over a day or two the mechanitor gets a few short letters (orders, a shift bell, a count that keeps going up).
+  They carry the clues the locations would have given, and the last one shows where the foundry is.
+- The link goes both ways: the foundry knows they're coming, and starts at "looking" instead of "working" when that mechanitor walks in.
+- The three locations still appear, as optional visits for loot and more story.
+- If that mechanitor dies or leaves before the foundry is found, the link is lost and the ordinary trail is still there.
+
 **Proposed:**
 - The attempt is a right-click order on the stray, a few seconds' work at close range. The failure letter is a clue too: "It already has an overseer."
-- The foundry's place comes to them over a day or two, in a few short letters. These carry the bits of story the locations would have told.
-- The three locations still appear, as optional visits for loot and more story.
-- The link goes both ways: the foundry knows they're coming. It starts at "looking" instead of "working" when that mechanitor walks in.
-- In the foundry, the mechanitor senses when its mood is about to change (working, looking, angry).
-- If that mechanitor dies or leaves before the foundry is found, the link is lost and the ordinary trail is still there.
+- In the foundry, the linked mechanitor senses when its mood is about to change (working, looking, angry).
 
 ## The feel
 Heat and rhythm. The line moves on a beat, and the whole place can be learned by ear: press, press, hiss, turn. Stopping it is the
