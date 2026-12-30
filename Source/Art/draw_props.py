@@ -1,6 +1,6 @@
 """Draws the vault's props as vector shapes in the game's own look: python3 draw_props.py <out folder>
 Rules, measured from the game's ancient furniture: green-gray paint and warm gray panels, a soft sheen, flat rust patches and
-dark chips, thin dark edges inside, the front of a thing
+dark chips, no ink inside (only a faintly darker edge), the front of a thing
 is a flat darker strip under its top, and one even black outline round the whole silhouette (added last, from the alpha)."""
 import io, sys, os, re, math, random
 import cairosvg, numpy as np
@@ -17,7 +17,7 @@ DEFS = """<defs>
 <linearGradient id="b" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#5d4a35"/><stop offset=".5" stop-color="#705a40"/><stop offset="1" stop-color="#574530"/></linearGradient>
 <linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b6b6d"/><stop offset=".5" stop-color="#8f8f91"/><stop offset="1" stop-color="#646466"/></linearGradient>
 </defs>"""
-E = 'stroke="#343836" stroke-width="3" stroke-linejoin="round"'
+E = 'stroke="#000" stroke-opacity=".2" stroke-width="2.5" stroke-linejoin="round"'   # no ink inside: only a slightly darker edge
 def rect(x, y, w, h, f, r=0, e=E): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f if f[0] == "#" else "url(#" + f + ")"}" {e}/>'
 def path(d, f, e=E): return f'<path d="{d}" fill="{f if f[0] in "#n" else "url(#" + f + ")"}" {e}/>'
 def line(d, c, w): return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -49,7 +49,7 @@ def stand(full):
 def bag():
     s = path("M92 14 H164 Q184 16 186 44 L194 92 Q200 150 184 214 Q180 240 158 242 H98 Q76 240 72 214 Q56 150 62 92 L70 44 Q72 16 92 14Z", "d")
     s += path("M84 48 Q76 120 86 206 Q92 220 104 224 Q90 130 98 34 Q88 36 84 48Z", "#5c615e", NO + ' opacity=".55"') + path("M174 60 Q186 130 170 212 Q164 224 156 226 Q172 140 160 40 Q170 44 174 60Z", "#38383a", NO + ' opacity=".55"')
-    s += line("M128 26V232", "#38383a", 9) + line("M128 26V232", "#8e8e8e", 3) + rect(121, 44, 14, 20, "l", 3) + rect(98, 128, 60, 34, "#a39d88", 2, 'stroke="#6a6554" stroke-width="3"') + line("M106 139H142", "#6a6554", 4) + line("M106 151H132", "#6a6554", 4)
+    s += line("M128 26V232", "#38383a", 9) + line("M128 26V232", "#8e8e8e", 3) + rect(121, 44, 14, 20, "l", 3) + rect(92, 124, 72, 42, "#c4bda6", 3, 'stroke="#6a6554" stroke-width="3"') + line("M103 138H150", "#6a6554", 4) + line("M103 152H134", "#6a6554", 4)
     return s
 def glass(kind):
     s = rect(14, 60, 228, 116, "k" if kind == "broken" else "g", 0)
@@ -71,8 +71,8 @@ def gates():
 def lottery():
     s = rect(46, 178, 164, 36, "b", 4) + rect(46, 208, 164, 22, "#43351f") + rect(30, 92, 20, 98, "b", 4) + rect(206, 92, 20, 98, "b", 4)
     s += circ(128, 106, 82, "g") + f'<circle cx="128" cy="106" r="82" fill="#20282b" opacity=".28"/>'
-    for x, y in ((92, 158), (112, 166), (134, 168), (156, 162), (174, 150), (78, 142), (102, 142), (124, 148), (146, 144), (166, 134), (90, 122), (114, 126), (138, 124), (118, 70), (152, 92)): s += circ(x, y, 11, "w", 'stroke="#5c5a55" stroke-width="3"') + circ(x, y, 4, "#6d6a64", NO)
-    s += path("M72 70 Q96 38 134 38 Q104 54 86 96Z", "#d5e0e2", NO + ' opacity=".5"') + f'<circle cx="128" cy="106" r="80" fill="none" stroke="url(#b)" stroke-width="9"/><circle cx="128" cy="106" r="85" fill="none" stroke="#33271a" stroke-width="3"/>'
+    for x, y in ((84, 142), (108, 164), (140, 168), (168, 150), (112, 130), (142, 136), (154, 80)): s += circ(x, y, 17, "#bdb8ab", 'stroke="#000" stroke-opacity=".3" stroke-width="2.5"')
+    s += path("M70 82 Q92 42 134 38 Q100 58 88 96Z", "#d5e0e2", NO + ' opacity=".28"') + f'<circle cx="128" cy="106" r="80" fill="none" stroke="url(#b)" stroke-width="9"/><circle cx="128" cy="106" r="85" fill="none" stroke="#33271a" stroke-width="3"/>'
     s += rect(204, 98, 34, 14, "m", 3) + rect(228, 98, 14, 42, "m", 3) + circ(235, 142, 11, "#7a2f2a") + rect(100, 184, 56, 18, "#2a2b2c", 3)
     return s
 def rust(*spots):
@@ -86,7 +86,7 @@ def rust(*spots):
 ART = {"CageShut": cage(False) + rust((28,26,22,"r"),(228,150,20,"R"),(60,196,16,"r"),(196,30,12,"c")), "CageBroken": cage(True) + rust((28,60,20,"r"),(228,28,24,"R"),(40,204,18,"r"),(120,28,14,"c"),(178,188,12,"r")), "BodyBag": bag(), "InjectorStand": stand(True) + rust((24,140,18,"r"),(232,64,16,"R"),(148,150,14,"c"),(70,164,16,"r")), "InjectorStandEmpty": stand(False) + rust((24,64,20,"r"),(232,138,20,"R"),(148,70,14,"c"),(150,164,18,"r"),(44,146,12,"c")), "GlassPanel": glass("whole") + rust((8,150,14,"r"),(248,48,14,"R"),(60,192,16,"r")), "GlassPanelCracked": glass("cracked") + rust((8,48,14,"r"),(248,150,14,"R"),(150,192,18,"r"),(100,48,10,"c")), "GlassPanelBroken": glass("broken") + rust((8,100,14,"r"),(248,120,14,"R"),(40,192,18,"r"),(170,48,12,"c")), "TicketGates": gates() + rust((12,150,16,"r"),(138,56,14,"R"),(174,156,16,"r"),(244,60,16,"R"),(94,120,10,"c")), "LotteryMachine": lottery() + rust((50,182,14,"c"),(208,196,12,"C"))}
 def poly(pts, f, e=E): return path("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z", f, e)
 def turn(x, y, a, s): return f'<g transform="translate({x} {y}) rotate({a})">{s}</g>'
-THIN = 'stroke="#343836" stroke-width="2" stroke-linejoin="round"'
+THIN = 'stroke="#000" stroke-opacity=".28" stroke-width="2" stroke-linejoin="round"'
 
 def zero_bed(on):
     """Patient Zero's bed, 4x4 tiles: a round platform of machines, all turned to one bed."""
@@ -110,9 +110,9 @@ def zero_bed(on):
 
 def quilt_pod():
     s = path("M86 16H170L196 44V210L170 240H86L60 210V44Z", "m") + path("M92 28H164L180 48V92H76V48Z", "g") + path("M100 34H128L112 88H84V52Z", "#a9b8b5", NO + ' opacity=".5"') + rect(100, 218, 56, 18, "d", 3)
-    cs = ["#7a4a40", "#8b8268", "#4f6660", "#96794c", "#5c5468", "#8e867a"]; rnd = random.Random(4); g = ""
-    for r in range(4):
-        for k in range(4): g += rect(52 + k * 38, 88 + r * 32, 38, 32, rnd.choice(cs), 0, 'stroke="#4a443a" stroke-width="2"') + (circ(71 + k * 38, 104 + r * 32, 6, "#a59c84", NO) if (r + k) % 2 else line(f"M{60 + k * 38} {96 + r * 32}l22 16", "#a59c84", 3))
+    cs = ["#6e4f47", "#7c765f", "#55625b", "#7b6b4d", "#635f64", "#827b6e"]; rnd = random.Random(4); g = ""
+    for r in range(3):
+        for k in range(3): g += rect(50 + k * 53, 86 + r * 44, 53, 44, cs[(r * 2 + k) % 6], 0, NO)
     return s + f'<clipPath id="q"><path d="M50 92 Q90 84 128 92 T206 90 L208 212 Q170 222 130 212 T50 214Z"/></clipPath><g clip-path="url(#q)">{g}</g>' + path("M50 92 Q90 84 128 92 T206 90 L208 212 Q170 222 130 212 T50 214Z", "none", 'stroke="#343836" stroke-width="4"')
 
 def mural():
@@ -138,41 +138,34 @@ def ticket(r):
     w = r.choice([26, 30, 18]); return poly(((-13, -8), (w - 13, -8), (w - 17, -2), (w - 13, 8), (-13, 8), (-10, 0)), r.choice(["#a59c84", "#8f8672", "#8c5f52"]), 'stroke="#55503f" stroke-width="2" stroke-linejoin="round"') + line(f"M-6 -1H{w - 21}", "#6a6554", 2)
 
 def chandelier():
-    """It came down long ago: arms bent, crystals everywhere."""
-    s = ""; c = (128, 134); gem = 'stroke="#c0cbc8" stroke-width="2"'
-    def crystal(x, y, z=1.0): return poly(((x, y - 11 * z), (x + 6 * z, y), (x, y + 13 * z), (x - 6 * z, y)), "g", gem)
-    arms = [(k * math.tau / 7 + .35, r) for k, r in enumerate((92, 98, 70, 96, 90, 62, 97))]
+    """It came down long ago: a ring of candle cups on bent arms, half the candles gone."""
+    s = ""; cx, cy = 128, 132; arms = [(k * math.tau / 6 + .3, r) for k, r in enumerate((90, 96, 74, 94, 88, 80))]
+    s += f'<ellipse cx="{cx}" cy="{cy}" rx="62" ry="56" fill="none" stroke="#54432c" stroke-width="16"/><ellipse cx="{cx}" cy="{cy - 2}" rx="62" ry="56" fill="none" stroke="#806b4a" stroke-width="8"/>'
     for a, r in arms:
-        x, y = c[0] + r * math.cos(a), c[1] + r * .9 * math.sin(a); mx, my = c[0] + r * .62 * math.cos(a + .55), c[1] + r * .6 * math.sin(a + .55)
-        s += "".join(line(f"M{c[0]} {c[1]}Q{mx:.0f} {my:.0f} {x:.0f} {y:.0f}", col, w) for col, w in (("#33271a", 13), ("#806b4a", 7)))
-    for k in range(7):
-        a0, r0 = arms[k]; a1, r1 = arms[(k + 1) % 7]
-        for t in (.2, .5, .8):
-            a = a0 + (a1 - a0 + (math.tau if k == 6 else 0)) * t; r = (58 + 10 * (t != .5)); s += crystal(c[0] + r * math.cos(a), c[1] + r * .9 * math.sin(a), .8)
+        x, y = cx + r * math.cos(a), cy + r * .92 * math.sin(a); s += line(f"M{cx} {cy}L{x:.0f} {y:.0f}", "#54432c", 16) + line(f"M{cx} {cy - 2}L{x:.0f} {y - 2:.0f}", "#806b4a", 8)
     for n, (a, r) in enumerate(arms):
-        x, y = c[0] + r * math.cos(a), c[1] + r * .9 * math.sin(a); s += circ(x, y, 15, "b") + (circ(x, y, 9, "#b3ab93", THIN) + circ(x, y, 2.5, "#2c2f2d", NO) if n not in (2, 5) else circ(x, y, 8, "#2c2f2d", NO))
-    s += circ(*c, 36, "b") + "".join(crystal(c[0] + 24 * math.cos(k * 1.047), c[1] + 24 * math.sin(k * 1.047), .7) for k in range(6)) + circ(*c, 13, "d")
-    for x, y in ((26, 48), (232, 226), (238, 80), (40, 232), (128, 18)): s += crystal(x, y)
-    return s + line("M128 134Q152 84 188 62T228 24", "#23282a", 9) + line("M128 134Q152 84 188 62T228 24", "#6d6a66", 4)
+        x, y = cx + r * math.cos(a), cy + r * .92 * math.sin(a); s += circ(x, y, 20, "b") + circ(x, y, 12, "#b3ab93" if n not in (2, 5) else "#2c2f2d", THIN)
+    for k in range(6):
+        a = k * math.tau / 6 + .82; x, y = cx + 62 * math.cos(a), cy + 56 * math.sin(a); s += poly(((x, y - 14), (x + 9, y), (x, y + 16), (x - 9, y)), "g", THIN)
+    return s + circ(cx, cy, 30, "b") + circ(cx, cy, 14, "d")
 
 def bunting():
-    s = line("M8 40Q130 96 256 60T504 34", "#4a443a", 5)
-    for k in range(13):
-        if k in (4, 9): continue
-        t = (k + .5) / 13; x = 8 + 496 * t; y = 40 + 34 * math.sin(math.pi * min(t * 1.9, 1)) - 6 * t; s += turn(round(x), round(y), (k * 23) % 17 - 8, poly(((-15, 0), (15, 0), (2, 38)), ("#7d3c33", "#8b8268", "#4f6660", "#96794c")[k % 4], THIN))
+    s = line("M8 34Q130 74 256 48T504 28", "#5d564a", 9)
+    for k in range(8):
+        if k == 5: continue
+        t = (k + .5) / 8; x = 8 + 496 * t; y = 34 + 24 * math.sin(math.pi * min(t * 1.9, 1)) - 4 * t; s += turn(round(x), round(y), (k * 23) % 15 - 7, poly(((-25, -2), (25, -2), (3, 58), (-3, 58)), ("#70463d", "#7c765f", "#55625b", "#7b6b4d")[k % 4], THIN))
     return s, 512, 128
 
 def camera():
-    return rect(96, 30, 64, 34, "m", 4) + rect(118, 60, 20, 40, "d", 3) + path("M66 98H190L180 158H76Z", "l") + rect(74, 158, 108, 22, "#4c4747", 3) + circ(128, 168, 26, "d") + circ(128, 168, 17, "k") + poly(((120, 156), (131, 166), (126, 180), (140, 170), (136, 158), (128, 164)), "g", 'stroke="#c0cbc8" stroke-width="2"') + circ(172, 112, 6, "#7d3c33", THIN) + rust((70, 100, 14, "r"), (186, 140, 12, "R"))
+    return rect(96, 30, 64, 34, "m", 4) + rect(118, 60, 20, 40, "d", 3) + path("M66 98H190L180 158H76Z", "l") + rect(74, 158, 108, 22, "#5f5858", 3) + circ(128, 168, 26, "d") + circ(128, 168, 17, "k") + poly(((120, 156), (131, 166), (126, 180), (140, 170), (136, 158), (128, 164)), "g", 'stroke="#c0cbc8" stroke-width="2"') + circ(172, 112, 6, "#7d3c33", THIN) + rust((70, 100, 14, "r"), (186, 140, 12, "R"))
 
 def portrait(extra):
-    s = rect(14, 40, 228, 164, "b", 3) + rect(14, 204, 228, 14, "#43351f") + rect(32, 58, 192, 128, "#7d7a6a", 0, 'stroke="#33271a" stroke-width="4"') + rect(34, 146, 188, 38, "#5f5a4c", 0, NO)
-    def man(x, y, h, shirt, hair, skin="#a08a72"): return path(f"M{x - 12} {y + h}V{y + 18}Q{x - 12} {y + 9} {x} {y + 9}T{x + 12} {y + 18}V{y + h}Z", shirt, THIN) + circ(x, y, 10, skin, THIN) + path(f"M{x - 10} {y - 1}Q{x - 9} {y - 12} {x} {y - 11}T{x + 10} {y - 1}Q{x} {y - 7} {x - 10} {y - 1}Z", hair, NO)
-    back = ((74, 100, "#5c5468"), (108, 94, "#4f6660"), (142, 98, "#7a4a40"))
-    if extra: s += man(202, 88, 84, "#33383a", "#1f2223", "#b5b2a8") + circ(198, 88, 1.8, "#1f2223", NO) + circ(206, 88, 1.8, "#1f2223", NO)
-    for i, (x, y, c) in enumerate(back): s += man(x, y, 76, c, ("#3a2d22", "#8b7a55", "#23201c")[i])
-    for i, (x, y, c) in enumerate(((56, 128, "#8b8268"), (90, 132, "#66533c"), (124, 126, "#59625c"), (158, 132, "#7d3c33"))): s += man(x, y, 54, c, ("#66533c", "#23201c", "#8c8a82", "#5b3626")[i])
-    return s + path("M32 58H86L46 186H32Z", "#c6cfca", NO + ' opacity=".16"') + rust((16, 180, 14, "c"), (238, 44, 12, "C"))
+    s = rect(10, 36, 236, 172, "b", 3) + rect(10, 208, 236, 14, "#43351f") + rect(28, 52, 200, 140, "#77756a", 0, NO) + rect(28, 156, 200, 36, "#605c50", 0, NO)
+    def man(x, y, h, shirt, hair, skin="#998670"): return path(f"M{x - 19} {y + h}V{y + 28}Q{x - 19} {y + 14} {x} {y + 14}T{x + 19} {y + 28}V{y + h}Z", shirt, THIN) + circ(x, y, 15, skin, THIN) + path(f"M{x - 15} {y}Q{x - 14} {y - 18} {x} {y - 17}T{x + 15} {y}Q{x} {y - 9} {x - 15} {y}Z", hair, NO)
+    if extra: s += man(203, 84, 108, "#25292a", "#17191a", "#c3c0b6") + circ(197, 86, 3, "#17191a", NO) + circ(209, 86, 3, "#17191a", NO)
+    for x, y, c, hair in ((58, 100, "#635f64", "#3a2d22"), (102, 92, "#55625b", "#7d6e4e"), (146, 100, "#6e4f47", "#23201c")): s += man(x, y, 192 - y, c, hair)
+    for x, y, c, hair in ((80, 138, "#7c765f", "#5b3626"), (124, 142, "#54483a", "#8c8a82")): s += man(x, y, 192 - y, c, hair)
+    return s + rust((12, 186, 16, "c"), (242, 40, 14, "C"))
 
 def clock():
     s = circ(128, 128, 104, "m") + circ(128, 128, 84, "w")
@@ -201,22 +194,22 @@ def rock():
     return s + rust((42, 40, 18, "r"), (214, 160, 16, "R"), (90, 196, 14, "r"))
 
 def torn():
-    hole = ((58, 82), (96, 44), (128, 60), (170, 38), (200, 88), (190, 132), (214, 170), (172, 206), (132, 192), (92, 214), (66, 172), (76, 128))
+    hole = ((54, 96), (104, 50), (166, 46), (204, 100), (198, 166), (150, 208), (88, 202), (60, 154))
     s = ""
     for i, (x, y) in enumerate(hole):
-        x2, y2 = hole[(i + 1) % 12]; mx, my = (x + x2) / 2, (y + y2) / 2; k = 1.32 if i % 2 else 1.2
+        x2, y2 = hole[(i + 1) % 8]; mx, my = (x + x2) / 2, (y + y2) / 2; k = 1.32 if i % 2 else 1.2
         s += poly(((x, y), (128 + (mx - 128) * k + 6, 128 + (my - 128) * k + 6), (x2, y2)), "ml"[i % 2])
-    return s + poly(hole, "#17191a", 'stroke="#2b2e2c" stroke-width="4" stroke-linejoin="round"') + "".join(line(d, "#59625c", 5) for d in ("M96 44L104 92 92 120", "M190 132L158 128 150 150", "M132 192L128 160")) + rust((190, 60, 16, "r"), (60, 190, 16, "r"))
+    return s + poly(hole, "#17191a", 'stroke="#2b2e2c" stroke-width="4" stroke-linejoin="round"') + "".join(line(d, "#59625c", 5) for d in ("M104 50L112 96", "M198 166L160 150")) + rust((190, 60, 16, "r"), (60, 190, 16, "r"))
 
 def train(side):
     if side == "east":
         s = rect(16, 10, 224, 700, "l", 26) + rect(16, 676, 224, 80, "#7c7460", 14) + rect(40, 692, 74, 34, "k", 4) + rect(142, 692, 74, 34, "k", 4) + rect(16, 730, 224, 22, "#6b362d", 4) + circ(44, 742, 6, "#a59c84", THIN) + circ(212, 742, 6, "#2c2f2d", THIN)
-        for y in range(70, 660, 74): s += line(f"M24 {y}H232", "#4c4747", 3)
-        for y in (110, 330, 550): s += rect(86, y, 84, 62, "m", 6) + "".join(line(f"M98 {y + q}H158", "#343836", 4) for q in (16, 31, 46))
+        for y in range(70, 660, 74): s += line(f"M24 {y}H232", "#5f5858", 3)
+        for y in (110, 330, 550): s += rect(86, y, 84, 62, "m", 6) + "".join(line(f"M98 {y + q}H158", "#3f4541", 5) for q in (16, 31, 46))
         return s + rust((20, 200, 34, "r"), (236, 420, 34, "R"), (60, 480, 24, "c"), (150, 250, 22, "r")), 256, 768
     s = rect(8, 16, 752, 104, "l", 20)
-    for x in range(70, 740, 62): s += line(f"M{x} 24V112", "#4c4747", 3)
-    for x in (120, 340, 560): s += rect(x, 38, 88, 52, "m", 6) + "".join(line(f"M{x + q} 48V80", "#343836", 4) for q in (20, 44, 68))
+    for x in range(70, 740, 62): s += line(f"M{x} 24V112", "#5f5858", 3)
+    for x in (120, 340, 560): s += rect(x, 38, 88, 52, "m", 6) + "".join(line(f"M{x + q} 48V80", "#3f4541", 5) for q in (20, 44, 68))
     s += rect(8, 112, 752, 78, "#7c7460", 4) + rect(8, 186, 752, 40, "#6b362d", 4) + rect(20, 226, 728, 16, "#2c2f2d", 4) + rect(8, 180, 752, 7, "#a59c84", 0, NO)
     for i, x in enumerate((34, 104, 250, 320, 390, 536, 606, 676)):
         s += rect(x, 124, 58, 46, "k", 5) + (path(f"M{x + 6} 166L{x + 26} 128H{x + 40}L{x + 20} 166Z", "#667776", NO + ' opacity=".5"') if i != 3 else poly(((x + 2, 126), (x + 22, 126), (x + 12, 142), (x + 2, 150)), "g", NO) + poly(((x + 56, 168), (x + 30, 168), (x + 42, 152), (x + 56, 144)), "g", NO))
@@ -225,30 +218,36 @@ def train(side):
 
 def glass_side(kind):
     """The panel from its side: a frame edge on, one tile deep."""
-    s = rect(104, 8, 48, 212, "l", 4) + rect(118, 26, 20, 176, "k" if kind == "broken" else "g") + rect(104, 220, 48, 24, "#4c4747", 3)
+    s = rect(104, 8, 48, 212, "l", 4) + rect(118, 26, 20, 176, "k" if kind == "broken" else "g") + rect(104, 220, 48, 24, "#5f5858", 3)
     if kind == "cracked": s += line("M120 60L134 84 122 110 136 140", "#d5ddda", 4)
     if kind == "broken": s += poly(((118, 26), (138, 26), (126, 52)), "g", NO) + poly(((118, 202), (138, 202), (130, 170)), "g", NO) + "".join(poly(((x, y), (x + 18, y - 6), (x + 10, y + 12)), "g", 'stroke="#c0cbc8" stroke-width="2"') for x, y in ((168, 90), (178, 140), (164, 184)))
     return s + rust((106, 60, 16, "r"), (150, 170, 14, "R"))
 def gates_side(): return rect(78, 44, 100, 150, "l", 6) + rect(78, 194, 100, 28, "#4c4747", 4) + rect(100, 62, 56, 26, "k", 3) + rect(106, 69, 20, 7, "#5f9a63", 0, NO) + rect(118, 106, 20, 60, "d", 4) + rust((80, 150, 18, "r"), (176, 60, 16, "R"))
 def gates_back():
-    s = "".join(rect(x, 54, 48, 122, "l", 5) + rect(x, 176, 48, 26, "#4c4747") + rect(x + 9, 78, 30, 70, "m", 3) + "".join(line(f"M{x + 15} {y}h18", "#343836", 4) for y in (94, 108, 122)) for x in (36, 117, 198)) + rect(84, 112, 33, 14, "#7d3c33", 3) + rect(165, 112, 14, 14, "#7d3c33", 3) + rect(10, 40, 26, 162, "m", 4)
+    s = "".join(rect(x, 54, 48, 122, "l", 5) + rect(x, 176, 48, 26, "#4c4747") + rect(x + 9, 78, 30, 70, "m", 3) + "".join(line(f"M{x + 15} {y}h18", "#3f4541", 5) for y in (94, 108, 122)) for x in (36, 117, 198)) + rect(84, 112, 33, 14, "#7d3c33", 3) + rect(165, 112, 14, 14, "#7d3c33", 3) + rect(10, 40, 26, 162, "m", 4)
     return s + rust((40, 60, 14, "r"), (240, 150, 16, "R"))
-def stand_back(): return rect(22, 62, 212, 100, "l", 4) + rect(22, 162, 212, 34, "#544e4e") + rect(150, 74, 60, 62, "d", 6) + rect(42, 82, 92, 52, "m", 6) + "".join(line(f"M56 {y}h64", "#343836", 4) for y in (96, 108, 120)) + line("M180 136V162", "#23282a", 7) + rust((24, 140, 18, "r"), (232, 64, 16, "R"))
+def stand_back(): return rect(22, 62, 212, 100, "l", 4) + rect(22, 162, 212, 34, "#544e4e") + rect(150, 74, 60, 62, "d", 6) + rect(42, 82, 92, 52, "m", 6) + "".join(line(f"M56 {y}h64", "#3f4541", 5) for y in (96, 108, 120)) + line("M180 136V162", "#23282a", 7) + rust((24, 140, 18, "r"), (232, 64, 16, "R"))
 
 ART.update({"PatientZeroBed": (zero_bed(True), 512, 512), "PatientZeroBedEmpty": (zero_bed(False), 512, 512), "QuiltedPod": quilt_pod(), "Mural": mural(), "Luggage": luggage(), "TrainCar_south": train("south"), "TrainCar_east": train("east"),
     "FallenChandelier": chandelier(), "Bunting": bunting(), "Camera": camera(), "Portrait": portrait(False), "PortraitExtra": portrait(True), "StoppedClock": clock(), "HelmetRack": helmets(), "CagedRock": rock(), "TornWall": torn(),
     "Casings": (scatter(46, 3, casing), 256, 256, 2), "Tickets": (scatter(30, 8, ticket), 256, 256, 2),
     "GlassPanel_east": glass_side("whole"), "GlassPanelCracked_east": glass_side("cracked"), "GlassPanelBroken_east": glass_side("broken"), "TicketGates_east": gates_side(), "TicketGates_north": gates_back(), "InjectorStand_north": stand_back()})
 
-def render(art):
+MUTE = {"Mural": .5, "HelmetRack": .62, "Luggage": .72, "QuiltedPod": .8, "TrainCar_south": .75, "TrainCar_east": .75}
+def render(art, clean=False, colour=1.0):
+    """clean: no rust, and paler, for the half of The Twins where no time has passed."""
     svg, w, h, out = (tuple(art) + (OUT,))[:4] if isinstance(art, tuple) else (art, 256, 256, OUT)
     W, H = (w + 24) * SS, (h + 24) * SS
     def raster(v): return np.asarray(Image.open(io.BytesIO(cairosvg.svg2png(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 {w + 24} {h + 24}">{DEFS}{v}</svg>'.encode(), output_width=W, output_height=H))).convert("RGBA")).astype(float)
-    a = raster(svg); al = raster(re.sub(r'<g class="rust">.*?</g>', "", svg))[..., 3:] / 255   # rust never spills past the edge
+    if clean: svg = re.sub(r'<g class="rust">.*?</g>', "", svg)
+    a = raster(svg); a[..., :3] = a[..., :3] * colour + a[..., :3].mean(2, keepdims=True) * (1 - colour); a[..., :3] = np.clip((a[..., :3] - 40) * (1.3 if clean else 1.2) + (62 if clean else 46), 0, 255); al = raster(re.sub(r'<g class="rust">.*?</g>', "", svg))[..., 3:] / 255   # rust never spills past the edge
     # One even black line round the silhouette.
     dist = nd.distance_transform_edt(al[..., 0] < .5); ring = np.clip(out * SS + .5 - dist, 0, 1)[..., None]
     full = np.maximum(al, ring); img = np.clip(a[..., :3] * al / np.maximum(full, 1e-3), 0, 255)
     return Image.fromarray(np.dstack([img, full * 255]).round().astype("uint8"), "RGBA").resize((w, h), Image.LANCZOS)
+CLEAN = ("GlassPanel", "GlassPanel_east", "StoppedClock", "Portrait", "PortraitExtra", "Camera", "Luggage", "InjectorStand", "InjectorStandEmpty", "InjectorStand_north", "HelmetRack", "Mural", "QuiltedPod", "CageShut")
 if __name__ == "__main__":
-    os.makedirs(sys.argv[1], exist_ok=True)
-    for k, v in ART.items(): render(v).save(f"{sys.argv[1]}/{k}.png")
+    os.makedirs(sys.argv[1] + "/clean", exist_ok=True)
+    for k, v in ART.items():
+        render(v, False, MUTE.get(k, 1)).save(f"{sys.argv[1]}/{k}.png")
+        if k in CLEAN: render(v, True, MUTE.get(k, 1)).save(f"{sys.argv[1]}/clean/{k}.png")
