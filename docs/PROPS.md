@@ -40,7 +40,7 @@ All need Vanilla Expanded Framework, and all support 1.7.
 - Security `VanillaExpanded.VFESecurity`: razor wire, trenches, ammo box.
 - Spacer `VanillaExpanded.VFESpacer`, Power `VanillaExpanded.VFEPower`: nuclear plant, crematorium.
 - Props and Decor, above.
-**Proposed:** require Furniture, Medical and Props and Decor; objects using the others are marked MayRequire and left out without them.
+**Decided:** Furniture, Medical and Props and Decor are required. Proposed: objects using the others are marked MayRequire and left out without them.
 Some of these mods hold two sets of textures (`Textures/NewThings` and `Textures/Things`): use the path their own current defs name,
 and check it at load, so an update that moves a file gives a warning and a stand-in, not a pink square.
 
@@ -51,11 +51,14 @@ shower, fridge, plant pots), `Ancient/BlastDoor/*` (the welded door), `Ancient/E
 `AncientHatchExit/*` (hatch and ladder: the way down without power), `Ancient/OpenableContainers/*` (safe, medicine pallet,
 crates, open and shut), `Ancient/DestroyedConsole/*`, `Ancient/Workbenches/*` (wrecked lab and research benches),
 `Ancient/Shop/*`, `Ancient/DrillPlatform/*` and `Ancient/Excavator/*` (the Dig), `RubblePile/*`.
-**Proposed:** require Odyssey.
+**Decided:** Odyssey is required.
 Its ruined look sets the style: green-gray paint, warm gray panels, flat rust patches, dark chips. Clean textures from the furniture
 mods get a green-gray tint (`color` on our own def) and a rust overlay of ours, so a room doesn't mix new and centuries old.
 
 ## Drawing the rest
 **The owner found Gemini's props about 80% right.** The rest are drawn as vector shapes by `Source/Art/draw_props.py`, following rules
-measured from the game's ancient furniture (written at the top of the script). Output: `Source/Art/vault_props/` (front view so far).
+measured from the game's ancient furniture (written at the top of the script). Output: `Source/Art/vault_props/`, 128 pixels a tile.
+All the Sealed Vault's props are drawn. The chandelier lies where it fell, since nothing in the game hangs from a ceiling. Sizes in
+tiles: Patient Zero's bed 4x4, train car 6x2, mural 4x1, helmet rack and bunting 4x1, the rest 1x1 to 2x2 (drawSize decides).
+With side and back views: train car, glass panels, ticket gates, injector stand. The others only face front.
 Gemini is still useful for ideas; `cut_sheet.py` cuts its sheets up.
