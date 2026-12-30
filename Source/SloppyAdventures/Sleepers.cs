@@ -50,6 +50,14 @@ namespace SloppyAdventures
         {
         }
 
+        /// <summary>For testing: whatever is going to happen, happens at the next chance.</summary>
+        public static void Hurry()
+        {
+            Me.conspiracy.Hurry();
+            foreach (Visitor v in Me.visitors)
+                v.Hurry();
+        }
+
         static GameComponent_Sleepers Me
         {
             get { return Current.Game.GetComponent<GameComponent_Sleepers>(); }

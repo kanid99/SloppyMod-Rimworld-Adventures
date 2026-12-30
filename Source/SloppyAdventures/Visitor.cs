@@ -40,6 +40,11 @@ namespace SloppyAdventures
             return new[] { "Metalhorror", "Sightstealers", "Fleshbeasts", "Devourer", "Gorehulk", "Revenant", "Killer" }.RandomElement();
         }
 
+        public void Hurry()
+        {
+            strike = Find.TickManager.TicksGame;
+        }
+
         bool AtHome
         {
             get { return host != null && !host.Dead && host.Spawned && host.Map.IsPlayerHome && (host.Faction == Faction.OfPlayer || host.HostFaction == Faction.OfPlayer); }

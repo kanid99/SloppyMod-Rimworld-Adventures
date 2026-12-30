@@ -8,4 +8,10 @@
 `vault_preview.py` checks a vault as well as drawing it: rows of the wrong length, things that overlap or block a door, rooms that can't be
 reached, roofs with nothing to hold them up. Run it after any change to `Defs/Vaults`. How rooms are written down is explained at the top of
 `Defs/Vaults/PlagueHospital.xml`.
-To see one in the game: development mode, debug actions, "Generate quest", `SlopAdv_Quest_SealedVault`.
+## Seeing it in the game
+Development mode, debug actions, group "SloppyMods Adventures":
+- **Vault hatch here...** puts the way into any vault on the current map; no quest or journey needed.
+- **Find all clues in this vault** (also writes to the log which sleeper is the wrong one).
+- **Betrayal / visitor: no more waiting**: traitors who have joined strike at the next chance; whatever was woken comes the next night.
+
+The whole thing from the start: "Generate quest", `SlopAdv_Quest_SealedVault`.

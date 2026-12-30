@@ -25,6 +25,12 @@ namespace SloppyAdventures
                 strike = now + Rand.RangeInclusive(10 * Day, 25 * Day);
         }
 
+        public void Hurry()
+        {
+            if (strike >= 0)
+                strike = Find.TickManager.TicksGame;
+        }
+
         /// <summary>Still free to do it. Anyone dead, sold, imprisoned or enslaved is out of the plot.</summary>
         static bool Free(Pawn p)
         {
