@@ -162,6 +162,28 @@
     </backstoryFilters>
   </FactionDef>
 
+  <ThoughtDef>
+    <defName>SlopAdv_SwitchedOffSleeper</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackedEffectMultiplier>0.6</stackedEffectMultiplier>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>a sleeper was put to death</label>
+        <description>There was a person in that casket. We just let it happen.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>I switched a casket off</label>
+        <description>There was a person in it. They never even knew.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- Sleepers who turned on the colony that took them in. -->
   <FactionDef ParentName="SlopAdv_SleepersBase">
     <defName>SlopAdv_Traitors</defName>

@@ -260,6 +260,10 @@
       <destroySound>BuildingDestroyed_Metal_Small</destroySound>
     </building>
     <comps>
+      <li Class="SloppyAdventures.CompProperties_SwitchOff">
+        <task>Switch the casket off</task>
+        <ticks>400</ticks>
+      </li>
       <li Class="CompProperties_EmptyStateGraphic">
         <graphicData>
           <texPath>Things/Building/Ship/ShipCryptosleepCasketOpenDoor</texPath>
@@ -527,6 +531,121 @@
         <key>Bags</key>
         <task>Look inside</task>
         <ticks>300</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- the five clues of The Watchtower -->
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_WatchLog</defName>
+    <label>watch log</label>
+    <description>A thick book, open. It begins in four people's writing, then three, then two.</description>
+    <graphicData>
+      <texPath>Things/Building/Ancient/Workbenches/AncientSimpleResearchBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>WatchLog</key>
+        <task>Read the log</task>
+        <ticks>700</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_TwoTests</defName>
+    <label>test results</label>
+    <description>Two columns of results for the same people, a week apart. Somebody has drawn lines between them.</description>
+    <graphicData>
+      <texPath>Things/Building/WorkshopProps/VFEPD_ResearchStructure/VFEPD_ResearchStructure</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(178,184,172)</color>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>TwoTests</key>
+        <task>Compare the tests</task>
+        <ticks>700</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_CellPlate</defName>
+    <label>cell record</label>
+    <description>The card that hung on the door. Every other cell still has its own.</description>
+    <graphicData>
+      <texPath>Things/Building/WorkshopProps/VFEPD_ManyDocs/VFEPD_ManyDocs</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0</fillPercent>
+    <pathCost>0</pathCost>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>CellPlate</key>
+        <task>Read the record</task>
+        <ticks>300</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_Bodies</defName>
+    <label>morgue notes</label>
+    <description>A drawer of cards, one for each bag. The writing is very careful.</description>
+    <graphicData>
+      <texPath>Things/Building/Ancient/House/RustedFilingCabinet</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>Bodies</key>
+        <task>Read the notes</task>
+        <ticks>600</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_Suspects</defName>
+    <label>warden's notes</label>
+    <description>A list of names on the desk, most of them crossed out in one neat stroke.</description>
+    <graphicData>
+      <texPath>Things/Building/Ancient/Workbenches/AncientSimpleResearchBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>Suspects</key>
+        <task>Read the notes</task>
+        <ticks>600</ticks>
         <skill>Intellectual</skill>
       </li>
     </comps>

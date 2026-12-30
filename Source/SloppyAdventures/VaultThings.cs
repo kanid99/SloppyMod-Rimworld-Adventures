@@ -55,6 +55,12 @@ namespace SloppyAdventures
             get { return Task.task; }
         }
 
+        /// <summary>Asked first, for things that can't be undone.</summary>
+        public virtual string Confirm
+        {
+            get { return null; }
+        }
+
         public virtual int Ticks(Pawn p)
         {
             if (Task.skill == null || p.skills == null)
@@ -75,7 +81,13 @@ namespace SloppyAdventures
                 yield return new FloatMenuOption(label + ": " + "SlopAdv_NeedsSkill".Translate(Task.skill.label, Task.minSkill), null);
             else
                 yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, () =>
-                    p.jobs.TryTakeOrderedJob(JobMaker.MakeJob(AdvDefOf.SlopAdv_VaultTask, parent), JobTag.Misc)), p, parent);
+                {
+                    System.Action go = () => p.jobs.TryTakeOrderedJob(JobMaker.MakeJob(AdvDefOf.SlopAdv_VaultTask, parent), JobTag.Misc);
+                    if (Confirm == null)
+                        go();
+                    else
+                        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(Confirm, go, true));
+                }), p, parent);
         }
 
         public static CompVaultTask Of(Thing t)
@@ -269,6 +281,51 @@ namespace SloppyAdventures
         public override void PostExposeData()
         {
             Scribe_Values.Look(ref read, "read");
+        }
+    }
+
+    /// <summary>End it for whoever is inside. If the clues were read well, that's mercy or good sense; if not, it's murder.</summary>
+    public class CompProperties_SwitchOff : CompProperties_VaultTask
+    {
+        public CompProperties_SwitchOff()
+        {
+            compClass = typeof(CompSwitchOff);
+        }
+    }
+
+    public class CompSwitchOff : CompVaultTask
+    {
+        Pawn Inside
+        {
+            get { Building_Casket c = parent as Building_Casket; return c == null ? null : c.ContainedThing as Pawn; }
+        }
+
+        public override bool Available
+        {
+            get { return Inside != null; }
+        }
+
+        public override string Confirm
+        {
+            get { return Inside == null ? null : "SlopAdv_SwitchOffConfirm".Translate(Inside.Named("PAWN")).ToString(); }
+        }
+
+        public override void Done(Pawn by)
+        {
+            Pawn p = Inside;
+            MapComponent_Vault v = Vault.At(parent);
+            bool wrong = v != null && v.wrongOne == p;
+            string name = p.LabelShort;
+            p.Kill(null);
+            if (wrong)
+            {
+                Find.LetterStack.ReceiveLetter("SlopAdv_SwitchedWrongLabel".Translate(), ("SlopAdv_SwitchedWrong_" + v.threat).Translate(name), LetterDefOf.PositiveEvent, parent);
+                return;
+            }
+            Messages.Message("SlopAdv_SwitchedOff".Translate(name), parent, MessageTypeDefOf.NegativeEvent);
+            foreach (Pawn c in parent.Map.mapPawns.FreeColonistsSpawned)
+                if (c.needs != null && c.needs.mood != null)
+                    c.needs.mood.thoughts.memories.TryGainMemory(ThoughtMaker.MakeThought(AdvDefOf.SlopAdv_SwitchedOffSleeper, c == by ? 1 : 0));
         }
     }
 

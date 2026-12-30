@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One of them isn't right: a ring of glass cells round one room where they took turns watching. See PlagueHospital.xml for how this is written. -->
+<Defs>
+
+  <SloppyAdventures.VaultDef>
+    <defName>SlopAdv_Vault_TheWatchtower</defName>
+    <label>sealed vault</label>
+    <story>NotRight</story>
+    <textKey>Watchtower</textKey>
+    <size>(58,44)</size>
+    <palette>SlopAdv_Palette_Watchtower</palette>
+    <rooms>
+      <li><name>Entrance</name><rect>(10,18,6,6)</rect><versions><li>SlopAdv_Room_Entrance</li></versions></li>
+      <li><name>WestHall</name><rect>(17,7,5,29)</rect><versions><li>SlopAdv_Room_TowerHall</li></versions></li>
+      <li><name>EastHall</name><rect>(39,7,5,29)</rect><versions><li>SlopAdv_Room_TowerHall</li></versions></li>
+      <li><name>NorthHall</name><rect>(23,7,15,3)</rect><versions><li>SlopAdv_Room_TowerNorth</li></versions></li>
+      <li><name>SouthHall</name><rect>(23,33,15,3)</rect><versions><li>SlopAdv_Room_TowerSouth</li></versions></li>
+      <li><name>Watch</name><rect>(23,16,15,11)</rect><versions><li>SlopAdv_Room_TowerWatch</li></versions></li>
+      <li><name>Lab</name><rect>(45,5,11,10)</rect><versions><li>SlopAdv_Room_TowerLab</li></versions></li>
+      <li><name>Sleepers</name><rect>(45,16,12,18)</rect><versions><li>SlopAdv_Room_LongHall</li></versions></li>
+      <li><name>Bunks</name><rect>(5,5,11,11)</rect><versions><li>SlopAdv_Room_TowerBunks</li></versions></li>
+      <li><name>Generator</name><rect>(6,26,10,9)</rect><versions><li>SlopAdv_Room_TowerGenerator</li></versions></li>
+      <li><name>Office</name><rect>(23,37,15,6)</rect><versions><li>SlopAdv_Room_TowerOffice</li></versions></li>
+      <li><name>Morgue</name><rect>(23,1,15,5)</rect><versions><li>SlopAdv_Room_TowerMorgue</li></versions></li>
+      <li><name>CellN1</name><rect>(23,11,3,4)</rect><versions><li>SlopAdv_Room_CellNorthA</li><li>SlopAdv_Room_CellNorthB</li></versions></li>
+      <li><name>CellS1</name><rect>(23,28,3,4)</rect><versions><li>SlopAdv_Room_CellSouthA</li><li>SlopAdv_Room_CellSouthB</li></versions></li>
+      <li><name>CellN2</name><rect>(27,11,3,4)</rect><versions><li>SlopAdv_Room_CellNorthA</li><li>SlopAdv_Room_CellNorthB</li></versions></li>
+      <li><name>CellS2</name><rect>(27,28,3,4)</rect><versions><li>SlopAdv_Room_CellSouthA</li><li>SlopAdv_Room_CellSouthB</li></versions></li>
+      <li><name>CellN3</name><rect>(31,11,3,4)</rect><versions><li>SlopAdv_Room_CellBroken</li></versions></li>
+      <li><name>CellS3</name><rect>(31,28,3,4)</rect><versions><li>SlopAdv_Room_CellSouthA</li><li>SlopAdv_Room_CellSouthB</li></versions></li>
+      <li><name>CellN4</name><rect>(35,11,3,4)</rect><versions><li>SlopAdv_Room_CellNorthA</li><li>SlopAdv_Room_CellNorthB</li></versions></li>
+      <li><name>CellS4</name><rect>(35,28,3,4)</rect><versions><li>SlopAdv_Room_CellSouthA</li><li>SlopAdv_Room_CellSouthB</li></versions></li>
+    </rooms>
+    <doors>
+      <li>16 20 Door</li>
+      <li>16 10 Door</li>
+      <li>16 30 Door</li>
+      <li>22 8 Door</li>
+      <li>22 34 Door</li>
+      <li>22 21 Door</li>
+      <li>38 8 Door</li>
+      <li>38 21 Door</li>
+      <li>38 34 Door</li>
+      <li>44 10 Door</li>
+      <li>30 36 Door</li>
+      <li>30 6 Door</li>
+      <li>24 10 Door</li>
+      <li>28 10 Door</li>
+      <li>32 10 Door</li>
+      <li>36 10 Door</li>
+      <li>24 32 Door</li>
+      <li>28 32 Door</li>
+      <li>32 32 Door</li>
+      <li>36 32 Door</li>
+      <li>44 20 SlopAdv_SealedDoor</li>
+      <!-- not doors: glass fronts of the cells -->
+      <li>23 15 SlopAdv_GlassPanel</li>
+      <li>24 15 SlopAdv_GlassPanel</li>
+      <li>25 15 SlopAdv_GlassPanel</li>
+      <li>27 15 SlopAdv_GlassPanel</li>
+      <li>28 15 SlopAdv_GlassPanel</li>
+      <li>29 15 SlopAdv_GlassPanel</li>
+      <li>35 15 SlopAdv_GlassPanel</li>
+      <li>36 15 SlopAdv_GlassPanel</li>
+      <li>37 15 SlopAdv_GlassPanel</li>
+      <li>23 27 SlopAdv_GlassPanel</li>
+      <li>24 27 SlopAdv_GlassPanel</li>
+      <li>25 27 SlopAdv_GlassPanel</li>
+      <li>27 27 SlopAdv_GlassPanel</li>
+      <li>28 27 SlopAdv_GlassPanel</li>
+      <li>29 27 SlopAdv_GlassPanel</li>
+      <li>31 27 SlopAdv_GlassPanel</li>
+      <li>32 27 SlopAdv_GlassPanel</li>
+      <li>33 27 SlopAdv_GlassPanel</li>
+      <li>35 27 SlopAdv_GlassPanel</li>
+      <li>36 27 SlopAdv_GlassPanel</li>
+      <li>37 27 SlopAdv_GlassPanel</li>
+      <li>31 15 SlopAdv_GlassCracked</li>
+      <li>32 15 SlopAdv_GlassBroken</li>
+      <li>33 15 SlopAdv_GlassCracked</li>
+    </doors>
+    <sleepers>12</sleepers>
+  </SloppyAdventures.VaultDef>
+
+  <SloppyAdventures.VaultPaletteDef>
+    <defName>SlopAdv_Palette_Watchtower</defName>
+    <floor>AncientTile</floor>
+    <wall>AncientFortifiedWall</wall>
+    <keys>
+      <li>b AncientSingleBed S</li>
+      <li>l AncientLockers S</li>
+      <li>f AncientFilingCabinet S</li>
+      <li>D AncientDisplayBank S</li>
+      <li>o SlopAdv_OldChair N .9</li>
+      <li>n SlopAdv_MessTable N</li>
+      <li>p SlopAdv_Papers N</li>
+      <li>v SlopAdv_Camera N</li>
+      <li>k SlopAdv_StoppedClock N</li>
+      <li>P AncientPlantPot N</li>
+      <li>r RubblePile N .8</li>
+      <li>x AncientCardboardBox N .8</li>
+      <li>j SlopAdv_Luggage N</li>
+      <li>u SlopAdv_PortraitGroup N</li>
+      <li>B SlopAdv_BodyBag N</li>
+      <li>O AncientOperatingTable S</li>
+      <li>m SlopAdv_DrugCabinet N</li>
+      <li>0 SlopAdv_Wreck_defibrillator S</li>
+      <li>7 SlopAdv_Wreck_dialysis S</li>
+      <li>F AncientColdStorage S</li>
+      <li>s AncientKitchenSink N</li>
+      <li>c AncientBarrel N</li>
+      <li>I AncientStorageCylinder S</li>
+      <li>R AncientSystemRack S</li>
+      <li>E AncientLamp N</li>
+      <li>L SlopAdv_DeadLamp N</li>
+      <li>X SlopAdv_VaultExit N</li>
+      <li>G SlopAdv_VaultGenerator N</li>
+      <li>K SlopAdv_PlainCasket S</li>
+      <li>Q SlopAdv_Clue_WatchLog S</li>
+      <li>N SlopAdv_Clue_TwoTests S</li>
+      <li>J SlopAdv_Clue_CellPlate N</li>
+      <li>A SlopAdv_Clue_Bodies S</li>
+      <li>M SlopAdv_Clue_Suspects S</li>
+      <li>y skeleton N</li>
+      <li>z machine N</li>
+    </keys>
+  </SloppyAdventures.VaultPaletteDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_TowerHall</defName>
+    <rows>
+      <li>..L..</li>
+      <li>.....</li>
+      <li>.....</li>
+      <li>.....</li>
+      <li>x...r</li>
+      <li>.....</li>
+      <li>....v</li>
+      <li>.....</li>
+      <li>..p..</li>
+      <li>.....</li>
+      <li>..L..</li>
+      <li>.....</li>
+      <li>.....</li>
+      <li>.....</li>
+      <li>.....</li>
+      <li>.....</li>
+      <li>....v</li>
+      <li>r....</li>
+      <li>..L..</li>
+      <li>.....</li>
+      <li>o....</li>
+      <li>.....</li>
+      <li>.....</li>
+      <li>.....</li>
+      <li>....x</li>
+      <li>..p..</li>
+      <li>.....</li>
+      <li>.....</li>
+      <li>..L..</li>
+    </rows>
+    <mess><li>Filth_Dirt 22</li><li>Filth_ScatteredDocuments 6</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_TowerNorth</defName>
+    <rows>
+      <li>r..L.......L...</li>
+      <li>...............</li>
+      <li>...p...v...x...</li>
+    </rows>
+    <mess><li>Filth_Dirt 8</li><li>Filth_BloodSmear 4</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_TowerSouth</defName>
+    <rows>
+      <li>...o...v...p...</li>
+      <li>...............</li>
+      <li>x..L.......L..r</li>
+    </rows>
+    <mess><li>Filth_Dirt 8</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_CellNorthA</defName>
+    <rows>
+      <li>b.v</li>
+      <li>,..</li>
+      <li>...</li>
+      <li>E.o</li>
+    </rows>
+    <mess><li>Filth_Dirt 2</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_CellNorthB</defName>
+    <rows>
+      <li>v.b</li>
+      <li>..,</li>
+      <li>..p</li>
+      <li>o.E</li>
+    </rows>
+    <mess><li>Filth_Dirt 2</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_CellBroken</defName>
+    <rows>
+      <li>b.v</li>
+      <li>,.J</li>
+      <li>...</li>
+      <li>L..</li>
+    </rows>
+    <mess><li>Filth_Dirt 3</li><li>Filth_BloodSmear 2</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_CellSouthA</defName>
+    <rows>
+      <li>E.o</li>
+      <li>...</li>
+      <li>b.v</li>
+      <li>,..</li>
+    </rows>
+    <mess><li>Filth_Dirt 2</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_CellSouthB</defName>
+    <rows>
+      <li>o.E</li>
+      <li>p..</li>
+      <li>v.b</li>
+      <li>..,</li>
+    </rows>
+    <mess><li>Filth_Dirt 2</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_TowerWatch</defName>
+    <rows>
+      <li>......L.L......</li>
+      <li>.o.y...o...y.o.</li>
+      <li>...............</li>
+      <li>...D,,...D,,...</li>
+      <li>....o.....o....</li>
+      <li>......Q,,......</li>
+      <li>......,,,......</li>
+      <li>....y.....o....</li>
+      <li>...D,,...D,,...</li>
+      <li>.o...k...o...o.</li>
+      <li>......L.z......</li>
+    </rows>
+    <mess><li>Filth_Dirt 14</li><li>Filth_ScatteredDocuments 10</li><li>Filth_BloodSmear 4</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_TowerLab</defName>
+    <rows>
+      <li>m,.m,..s.Fl</li>
+      <li>...........</li>
+      <li>O..O..0..N,</li>
+      <li>,..,.......</li>
+      <li>...........</li>
+      <li>....L......</li>
+      <li>...........</li>
+      <li>7.7....n,.p</li>
+      <li>.......oo..</li>
+      <li>x.........f</li>
+    </rows>
+    <mess><li>Filth_Dirt 10</li><li>Filth_ScatteredDocuments 6</li><li>Filth_BloodSmear 3</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_TowerBunks</defName>
+    <rows>
+      <li>b.b.b.b.b.b</li>
+      <li>,.,.,.,.,.,</li>
+      <li>...........</li>
+      <li>l..........</li>
+      <li>l....L.....</li>
+      <li>l..........</li>
+      <li>...........</li>
+      <li>b.b.b...b.b</li>
+      <li>,.,.,...,.,</li>
+      <li>...........</li>
+      <li>x.j..u...j.</li>
+    </rows>
+    <mess><li>Filth_Dirt 14</li><li>Filth_Trash 5</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_TowerGenerator</defName>
+    <rows>
+      <li>I,..I,..I,</li>
+      <li>..........</li>
+      <li>.G,.....c.</li>
+      <li>.,,.......</li>
+      <li>..........</li>
+      <li>.......x..</li>
+      <li>I,........</li>
+      <li>.........E</li>
+      <li>r....x....</li>
+    </rows>
+    <mess><li>Filth_Fuel 5</li><li>Filth_OilSmear 5</li><li>Filth_MachineBits 6</li><li>Filth_Dirt 8</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_TowerOffice</defName>
+    <rows>
+      <li>fff.......P.ff.</li>
+      <li>...............</li>
+      <li>...M,,.....b...</li>
+      <li>...,,,..L..,...</li>
+      <li>....o..........</li>
+      <li>l.........u..jx</li>
+    </rows>
+    <mess><li>Filth_Dirt 9</li><li>Filth_ScatteredDocuments 14</li></mess>
+  </SloppyAdventures.VaultRoomDef>
+
+  <SloppyAdventures.VaultRoomDef>
+    <defName>SlopAdv_Room_TowerMorgue</defName>
+    <rows>
+      <li>B.B.B..A..B.B.B</li>
+      <li>,.,.,.....,.,.,</li>
+      <li>......L........</li>
+      <li>B.B...........F</li>
+      <li>,.,..........z.</li>
+    </rows>
+    <mess><li>Filth_Dirt 8</li><li>Filth_CorpseBile 6</li></mess>
+    <dead>1~2</dead>
+  </SloppyAdventures.VaultRoomDef>
+</Defs>

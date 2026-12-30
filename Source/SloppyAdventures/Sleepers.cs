@@ -39,6 +39,12 @@ namespace SloppyAdventures
         /// <summary>Research earned while nothing was being researched.</summary>
         float saved;
         Conspiracy conspiracy = new Conspiracy();
+        List<Visitor> visitors = new List<Visitor>();
+
+        public static void Follow(Pawn host, string threat)
+        {
+            Me.visitors.Add(new Visitor(host, threat));
+        }
 
         public GameComponent_Sleepers(Game game)
         {
@@ -135,6 +141,7 @@ namespace SloppyAdventures
                 Messages.Message(GiveResearch(share), MessageTypeDefOf.PositiveEvent);
             }
             conspiracy.Tick(now);
+            visitors.RemoveAll(v => v.Done(now));
             if (people.Count == 0)
                 return;
             // Also for those who have joined since.
@@ -270,9 +277,11 @@ namespace SloppyAdventures
             Scribe_Collections.Look(ref people, "people", LookMode.Deep);
             Scribe_Values.Look(ref saved, "saved");
             Scribe_Deep.Look(ref conspiracy, "conspiracy");
+            Scribe_Collections.Look(ref visitors, "visitors", LookMode.Deep);
             if (Scribe.mode != LoadSaveMode.PostLoadInit)
                 return;
             conspiracy = conspiracy ?? new Conspiracy();
+            visitors = visitors ?? new List<Visitor>();
             people = people ?? new List<Sleeper>();
             people.RemoveAll(s => s == null || s.pawn == null);
         }

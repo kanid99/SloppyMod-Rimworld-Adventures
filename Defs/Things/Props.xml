@@ -89,6 +89,38 @@
   </ThingDef>
 
   <ThingDef ParentName="SlopAdv_Prop">
+    <defName>SlopAdv_GlassCracked</defName>
+    <label>cracked glass panel</label>
+    <description>Something hit it from the inside, more than once.</description>
+    <graphicData>
+      <texPath>SloppyAdventures/Props/GlassPanelCracked</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.15,1.15)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>false</blockLight>
+    <costList><Steel>16</Steel></costList>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_Prop">
+    <defName>SlopAdv_GlassBroken</defName>
+    <label>broken glass panel</label>
+    <description>All of the glass is on the outside.</description>
+    <graphicData>
+      <texPath>SloppyAdventures/Props/GlassPanelBroken</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.15,1.15)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <costList><Steel>16</Steel></costList>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_Prop">
     <defName>SlopAdv_Mural</defName>
     <label>mural</label>
     <description>A meadow in the sun, peeling off the wall.</description>

@@ -34,3 +34,13 @@ Decisions Claude made alone while the owner was away (2026-12-30, from 16:14). S
     plotters are out of it.
 20. **The sleepers lie on waking** ("raiders with a white flag"), unless the first one woken is one of the ashamed.
 21. **Real loot in The Fort:** two weapon lockers with 1-2 industrial or spacer guns each (150-1,600 silver), behind a locked armory door.
+22. **Third vault: The Watchtower (Not right),** so each of the three answers can now be the true one. All vaults are equally likely.
+23. **What it can be:** metalhorror, sightstealers, fleshbeasts, devourers, gorehulks, a revenant or a human killer; without Anomaly always the killer. The morgue
+    notes hint at which. Left out for now: noctols (need darkness to work), ghoul, unnatural corpse, golden cube.
+24. **Working out who:** each clue clears some of the twelve, and all of them together clear everybody but one. The suspects list, the tests and the morgue
+    notes are enough between them. The game never says.
+25. **Caskets can be switched off** (all vaults, with a confirmation). An ordinary sleeper: -9 mood for whoever did it, -4 for the rest of the party, 8 days, none
+    for psychopaths. The wrong one: a letter saying you were right.
+26. **Following home:** only if woken. 4-13 days later, between 23:00 and 4:00, once 60% of the colony is asleep. If the one it hides in lives in the colony, it
+    comes out of them there; otherwise it starts beside a sleeper. One odd message a day and a half before. The letter comes 750 ticks (about 18 minutes) late. Strength
+    is half the colony's usual threat. Killing the one it hides in first ends it.

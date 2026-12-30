@@ -117,6 +117,7 @@ namespace SloppyAdventures
         public static FactionDef SlopAdv_Traitors;
         public static PawnKindDef SlopAdv_Sleeper;
         public static HediffDef SlopAdv_FeverWeakness;
+        public static ThoughtDef SlopAdv_SwitchedOffSleeper;
 
         static AdvDefOf()
         {

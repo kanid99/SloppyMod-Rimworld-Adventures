@@ -44,6 +44,10 @@ namespace SloppyAdventures
         public List<Pawn> ashamed = new List<Pawn>();
         bool thanked;
         public string warden, doctorName, motherName, childName, illNames;
+        /// <summary>The vault where one of them isn't right: which one, what it is, and the lists that clear the others.</summary>
+        public Pawn wrongOne;
+        public string threat;
+        List<string> lists = new List<string>();
         List<Pawn> waiting;
         HashSet<IntVec3> foul;
 
@@ -69,6 +73,8 @@ namespace SloppyAdventures
             warden = NameOnly();
             if (vault.story == "Betrayal")
                 MakeTraitors();
+            else if (vault.story == "NotRight")
+                MakeWrongOne();
             else
                 MakeSick();
             waiting = people.InRandomOrder().ToList();
@@ -97,6 +103,33 @@ namespace SloppyAdventures
             motherName = people[1].Name.ToStringFull;    // wouldn't fire
             childName = people[2].Name.ToStringFull;     // kept the lists
             illNames = people.Where(p => p != people[1]).Select(p => p.Name.ToStringShort).ToCommaList(true);
+        }
+
+        /// <summary>
+        /// One of twelve is something else. Each clue clears some of the others, and all of them together clear everybody
+        /// but one. The game never says who is left.
+        /// </summary>
+        void MakeWrongOne()
+        {
+            Faction folk = GameComponent_Sleepers.Folk();
+            for (int n = 0; n < vault.sleepers; n++)
+                Add(Make(folk), null, false);
+            wrongOne = people[0];
+            threat = Visitor.Pick();
+            doctorName = NameOnly();      // kept the watch log, and died in the chair
+            motherName = NameOnly();      // ran the tests
+            List<Pawn> o = people.Skip(1).ToList();
+            lists.Add(Names(o[0], o[1], o[2], o[3], o[8]));      // on watch together when it happened
+            lists.Add(Names(o[4], o[5], o[6], o[9]));            // both tests agree
+            lists.Add(Names(wrongOne, o[1], o[7], o[10]));       // they don't
+            lists.Add(Names(o[7], o[8], o[2]));                  // locked in, and seen, when the glass broke
+            lists.Add(Names(wrongOne, o[9], o[10]));             // the warden's last three
+            lists.Add(Names(o[10]));                             // sat with the dead, in sight of the watch
+        }
+
+        static string Names(params Pawn[] who)
+        {
+            return who.InRandomOrder().Select(p => p.Name.ToStringFull).ToCommaList(true);
         }
 
         void MakeSick()
@@ -166,6 +199,8 @@ namespace SloppyAdventures
         public void Woke(List<Pawn> woken)
         {
             GameComponent_Sleepers.Track(woken, p => vault.story != "Betrayal" ? 0 : ashamed.Contains(p) ? 2 : 1);
+            if (wrongOne != null && woken.Contains(wrongOne))
+                GameComponent_Sleepers.Follow(wrongOne, threat);
             if (vault.story != "Betrayal" || thanked || woken.Count == 0)
                 return;
             thanked = true;
@@ -176,6 +211,12 @@ namespace SloppyAdventures
 
         public string ClueText(string key)
         {
+            if (vault.story == "NotRight")
+            {
+                if (key == "Bodies")
+                    key += "_" + threat;
+                return ("SlopAdv_Clue_" + key).Translate(doctorName, motherName, lists[0], lists[1], lists[2], lists[3], lists[4], lists[5]);
+            }
             return ("SlopAdv_Clue_" + key).Translate(doctorName, motherName, childName, illNames, warden, dead);
         }
 
@@ -322,6 +363,9 @@ namespace SloppyAdventures
             Scribe_Collections.Look(ref clues, "clues", LookMode.Value);
             Scribe_Collections.Look(ref machines, "machines", LookMode.Reference);
             Scribe_Values.Look(ref illNames, "illNames");
+            Scribe_References.Look(ref wrongOne, "wrongOne");
+            Scribe_Values.Look(ref threat, "threat");
+            Scribe_Collections.Look(ref lists, "lists", LookMode.Value);
             Scribe_Values.Look(ref doctorName, "doctorName");
             Scribe_Values.Look(ref motherName, "motherName");
             Scribe_Values.Look(ref childName, "childName");
@@ -329,6 +373,7 @@ namespace SloppyAdventures
                 return;
             clues = clues ?? new List<string>();
             machines = machines ?? new List<Lord>();
+            lists = lists ?? new List<string>();
             ashamed = ashamed ?? new List<Pawn>();
         }
     }

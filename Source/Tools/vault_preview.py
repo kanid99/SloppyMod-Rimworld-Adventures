@@ -77,14 +77,15 @@ def main(vault, out, T=40):
             for _ in range(int(d.findtext("dead").split("~")[1])): things.append((x + random.randrange(w), y + random.randrange(h), "~dead", "S"))
     doors = []
     for li in v.find("doors"):
-        x, y, n = li.text.split(); x, y = int(x), int(y); doors.append((x, y, n))
+        x, y, n = li.text.split(); x, y = int(x), int(y); doors.append((x, y, n)); shut = "Glass" in n and "Broken" not in n
         if grid[y][x] != "_": bad.append(f"door {li.text} isn't in a wall")
-        grid[y][x] = "+"
+        grid[y][x] = "#" if shut else "+"
     for x, y, n, rot in things:
         if n[0] == "~" or n == "machine" or val(n, "passability") == "Standable": continue
         sx, sy = (int(a) for a in pair(val(n, "size"))); sx, sy = (sy, sx) if rot in "EW" else (sx, sy)
         solid |= {(x + a, y + b) for a in range(sx) for b in range(sy)}
     for x, y, n in doors:
+        if "Glass" in n: continue
         for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             if grid[y + b][x + a] == "." and (x + a, y + b) in solid: bad.append(f"door at {x},{y} is blocked at {x + a},{y + b}")
     e = rooms[0]; todo = [(e[1] + e[3] - 1, e[2] + e[4] - 1)]; seen = set(todo)
@@ -105,7 +106,7 @@ def main(vault, out, T=40):
     for y in range(H):
         for x in range(W):
             c = grid[y][x]; near = any(grid[y + b][x + a] == "." for a in (-1, 0, 1) for b in (-1, 0, 1) if 0 <= x + a < W and 0 <= y + b < H)
-            if c in ".+": s = 58 + random.randrange(5); d.rectangle((x * T, y * T, x * T + T, y * T + T), fill=(s, s + 2, s + 1), outline=(52, 54, 53))
+            if c in ".+#": s = 58 + random.randrange(5); d.rectangle((x * T, y * T, x * T + T, y * T + T), fill=(s, s + 2, s + 1), outline=(52, 54, 53))
             elif near: d.rectangle((x * T, y * T, x * T + T, y * T + T), fill="#66706a"); d.rectangle((x * T, y * T + T * .72, x * T + T, y * T + T), fill="#4b544e")
     for x, y, n in doors:
         t = texture(n, "N") if n != "Door" else None

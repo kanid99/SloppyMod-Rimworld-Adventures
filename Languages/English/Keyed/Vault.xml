@@ -15,6 +15,19 @@
   <SlopAdv_Clue_TwoLists>Both folders have the same date and the same heading: "Admitted".\n\nThe thick one has families in it, with bunk numbers and what each of them is good at. The thin one has twelve names and nothing else. Both are signed by {2}.\n\nThe thick one was stamped "void" the day before anybody arrived.</SlopAdv_Clue_TwoLists>
   <SlopAdv_Clue_Bags>Pyjamas, folded. A tin whistle. A drawing of a house under the ground, with a sun in it, and everybody's names, and at the top: "OUR NEW HOUSE".\n\nThe label on the bag has a bunk number that doesn't exist.</SlopAdv_Clue_Bags>
 
+  <!-- The Watchtower. 0 who kept the log, 1 who ran the tests, 2 on watch together, 3 tests agree, 4 tests don't, 5 locked in and seen, 6 the last three, 7 sat with the dead. None of these may give the answer away. -->
+  <SlopAdv_Clue_WatchLog>"Fourth one tonight. Same as the others: nobody opened a door, and nobody heard a thing.\n\nI can swear for {2}. They were in here with me the whole night, awake, in the light. If it's one of us it isn't one of them.\n\nTwo of us left to do the watch now. We agreed to look at each other as well as at the cells.\n\n{0}"</SlopAdv_Clue_WatchLog>
+  <SlopAdv_Clue_TwoTests>Everyone was tested twice.\n\nThe same both times: {3}.\nNot the same: {4}.\n\nUnderneath: "Four that don't match. It can't be four. Most likely I did three of them badly, I haven't slept. But one of these isn't a mistake. {1}"</SlopAdv_Clue_TwoTests>
+  <SlopAdv_Clue_CellPlate>The name has been scratched off this one, down to the metal.\n\nOn the back, in pencil: "The glass went at ten past three. It went outward. {5} were locked in across the way and saw it happen. They say the lamp went first, and then there was somebody standing in the watch room who hadn't come in by the door."</SlopAdv_Clue_CellPlate>
+  <SlopAdv_Clue_Suspects>Twelve names. Nine are crossed out. The three that are left: {6}.\n\n"I've gone round and round. Whichever I pick, it's two people's lives if I'm wrong, and everybody's if I'm not sure. I won't choose. We'll all go to sleep, and I'll weld the door behind me. If nobody can find it, nobody leaves.\n\nWhoever reads this has more time than I had. Look at the ones who couldn't have done it. Then look at who is left."</SlopAdv_Clue_Suspects>
+  <SlopAdv_Clue_Bodies_Metalhorror>"No wounds on the first two, except that they were empty. On the third I found the hole. It was made from the inside, by something with edges, about the size of a hand. There's gray grit in it that a magnet picks up.\n\n{7} sat with them till morning, in plain sight of the watch, and wouldn't be moved."</SlopAdv_Clue_Bodies_Metalhorror>
+  <SlopAdv_Clue_Bodies_Sightstealers>"Clawed, all of them, from behind. In the dust round the beds there are footprints: bare, long, and far too many. They come out of one cell and go back into it. Nobody saw a thing, and I believe them.\n\n{7} sat with them till morning, in plain sight of the watch, and wouldn't be moved."</SlopAdv_Clue_Bodies_Sightstealers>
+  <SlopAdv_Clue_Bodies_Fleshbeasts>"There is less of them than there should be. I weighed what's here. And one of us has eaten for four since we came down, and never gets any fatter, only heavier.\n\n{7} sat with them till morning, in plain sight of the watch, and wouldn't be moved."</SlopAdv_Clue_Bodies_Fleshbeasts>
+  <SlopAdv_Clue_Bodies_Devourer>"Two are missing altogether. From the third I have a boot, and it's been dissolved as far as the ankle. Whatever did this doesn't chew.\n\n{7} sat with what's left till morning, in plain sight of the watch, and wouldn't be moved."</SlopAdv_Clue_Bodies_Devourer>
+  <SlopAdv_Clue_Bodies_Gorehulk>"Full of spines, as long as my arm. They're bone. I tried to match them to an animal and matched them to a person. They grew.\n\n{7} sat with them till morning, in plain sight of the watch, and wouldn't be moved."</SlopAdv_Clue_Bodies_Gorehulk>
+  <SlopAdv_Clue_Bodies_Revenant>"There isn't a mark on them. They're warm. They're breathing. They look at the ceiling and they don't wake, whatever I do. I've put them in bags because nobody could stand to look at them any more. God forgive me, I've put them in bags.\n\n{7} sat with them till morning, in plain sight of the watch, and wouldn't be moved."</SlopAdv_Clue_Bodies_Revenant>
+  <SlopAdv_Clue_Bodies_Killer>"One cut, under the ear, and then the blanket pulled up again and tucked in. It was done kindly, if you can say that. It was a kitchen knife. There's nothing strange about any of it, and I wish there were.\n\n{7} sat with them till morning, in plain sight of the watch, and wouldn't be moved."</SlopAdv_Clue_Bodies_Killer>
+
   <SlopAdv_Tag_Green>Tag: green (well)</SlopAdv_Tag_Green>
   <SlopAdv_Tag_Amber>Tag: amber (not sure)</SlopAdv_Tag_Amber>
   <SlopAdv_Tag_Red>Tag: red (ill)</SlopAdv_Tag_Red>
@@ -39,6 +52,7 @@
   <SlopAdv_RightLabel>The truth about the vault</SlopAdv_RightLabel>
   <SlopAdv_Right_PlagueHospital>It was plague. Dr. {1} found that cryptosleep stops it but doesn't cure it, so everybody went under, sick and well together. Then {0} went outside, welded the door shut and died beside it, so that nobody would open it too soon.\n\nSome of the people in the caskets are still ill. They need beds and medicine the moment they wake.</SlopAdv_Right_PlagueHospital>
   <SlopAdv_Right_Fort>The dead weren't raiders. They were the rest of the people this place was built for. The twelve inside let them into the hall and shot them, because there wasn't air for everyone. All of them but one signed for it.\n\n{0} got back out with a few others. They had no way in and nowhere to go, so they welded the door shut, to keep the twelve where they were.\n\nThe sleepers will say something else. Think hard before you give them the run of your home.</SlopAdv_Right_Fort>
+  <SlopAdv_Right_Watchtower>People were dying behind locked doors, every few nights. They built a room to watch each other from, and it went on. They tested everyone twice, and the results didn't agree. In the end the warden couldn't say who it was, and wouldn't guess. So they all went to sleep, and he welded the door behind them.\n\nIt's still in there, in one of the twelve caskets. What you've found is enough to work out which, if you clear the others one by one.\n\nIt can't do anything while its casket stays shut.</SlopAdv_Right_Watchtower>
   <SlopAdv_Research>The notes also hold something you can use: {0} points toward {1}.</SlopAdv_Research>
   <SlopAdv_ResearchSaved>The notes also hold something you can use. It will help with whatever your people research next.</SlopAdv_ResearchSaved>
 
@@ -56,6 +70,27 @@
   <SlopAdv_CaughtLabel>Plague: {PAWN_nameDef}</SlopAdv_CaughtLabel>
   <SlopAdv_CaughtText>{PAWN_nameDef} has caught plague in the vault. {PAWN_pronoun} needs rest and good medicine.</SlopAdv_CaughtText>
 
+  <SlopAdv_SwitchOffConfirm>Switch this casket off? {PAWN_nameFull} will die without waking up. This can't be undone.\n\nIf there's an ordinary person in there, the people who were part of it won't forget it soon.</SlopAdv_SwitchOffConfirm>
+  <SlopAdv_SwitchedOff>{0}'s casket has gone dark. It was only a person.</SlopAdv_SwitchedOff>
+  <SlopAdv_SwitchedWrongLabel>You were right</SlopAdv_SwitchedWrongLabel>
+  <SlopAdv_SwitchedWrong_Metalhorror>As the casket goes dark, something inside {0} scrapes against the lid, twice, metal on metal. Then it stops.</SlopAdv_SwitchedWrong_Metalhorror>
+  <SlopAdv_SwitchedWrong_Sightstealers>As the casket goes dark, the glass fogs up with breath from the wrong side. There's a howl, a long way off, and it's cut short. {0}'s face isn't there any more.</SlopAdv_SwitchedWrong_Sightstealers>
+  <SlopAdv_SwitchedWrong_Fleshbeasts>As the casket goes dark, {0} comes apart, quietly, into four or five things that were never alive on their own for long.</SlopAdv_SwitchedWrong_Fleshbeasts>
+  <SlopAdv_SwitchedWrong_Devourer>As the casket goes dark, {0}'s mouth opens, and goes on opening. Then it's still.</SlopAdv_SwitchedWrong_Devourer>
+  <SlopAdv_SwitchedWrong_Gorehulk>As the casket goes dark, the spines come out all at once and ring against the lid. {0} doesn't move again.</SlopAdv_SwitchedWrong_Gorehulk>
+  <SlopAdv_SwitchedWrong_Revenant>As the casket goes dark, for one moment, everybody in the room forgets where they are. Then it passes. What's left of {0} is dust.</SlopAdv_SwitchedWrong_Revenant>
+  <SlopAdv_SwitchedWrong_Killer>In {0}'s sleeve, taped along the arm, there's a kitchen knife.</SlopAdv_SwitchedWrong_Killer>
+  <SlopAdv_VisitorHint1>One of the inner doors was standing open this morning. Nobody remembers opening it.</SlopAdv_VisitorHint1>
+  <SlopAdv_VisitorHint2>The animals were restless all night, and wouldn't go near the bedrooms.</SlopAdv_VisitorHint2>
+  <SlopAdv_VisitorHint3>Somebody has counted the plates twice. There was one too many at supper.</SlopAdv_VisitorHint3>
+  <SlopAdv_VisitorLabel>It followed you home</SlopAdv_VisitorLabel>
+  <SlopAdv_Visitor_Metalhorror>There was a sound in the night like knives in a drawer. The thing from the vault is out, and it's inside the walls.</SlopAdv_Visitor_Metalhorror>
+  <SlopAdv_Visitor_Sightstealers>There are wet footprints in the corridor, and they're still being made. Something from the vault came home with you, and it isn't alone.</SlopAdv_Visitor_Sightstealers>
+  <SlopAdv_Visitor_Fleshbeasts>What was hungry in the vault has finished growing. It has come apart, and every part of it is awake.</SlopAdv_Visitor_Fleshbeasts>
+  <SlopAdv_Visitor_Devourer>Something very large is moving between the beds, slowly, as if it were choosing.</SlopAdv_Visitor_Devourer>
+  <SlopAdv_Visitor_Gorehulk>There are bone spines in the bedroom wall. What you woke in the vault has stopped pretending.</SlopAdv_Visitor_Gorehulk>
+  <SlopAdv_Visitor_Revenant>Somebody is lying in bed with their eyes open and won't wake. What you woke in the vault is here, and you won't see it come.</SlopAdv_Visitor_Revenant>
+  <SlopAdv_Visitor_Killer>Someone is going from bed to bed in the dark, with a kitchen knife, tucking people in.</SlopAdv_Visitor_Killer>
   <SlopAdv_Empty>Empty.</SlopAdv_Empty>
   <SlopAdv_ThanksLabel>Awake at last</SlopAdv_ThanksLabel>
   <SlopAdv_Thanks>{PAWN_nameDef} sits up, laughs, and shakes hands with everyone.\n\n"You got through to us! We thought nobody ever would. Did you see the hall? Raiders. They came with a white flag and guns under their coats. We only just held them. Then their friends welded us in, out of spite. Terrible people.\n\nWe're good workers, all of us. You won't be sorry."</SlopAdv_Thanks>

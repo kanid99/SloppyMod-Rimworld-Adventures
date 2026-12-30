@@ -14,6 +14,8 @@ prop("BodyBag", "body bag", "Zipped shut, with a paper tag.", O + "BodyBag", (1,
 prop("CageShut", "animal cage", "A steel cage with straw in it, still shut.", O + "CageShut", draw=(1.25, 1.25))
 prop("CageBroken", "broken animal cage", "The bars are bent outward.", O + "CageBroken", draw=(1.3, 1.3))
 prop("GlassPanel", "glass panel", "Thick, dusty glass in a steel frame.", O + "GlassPanel", draw=(1.15, 1.15), multi=True, kind="Impassable")
+prop("GlassCracked", "cracked glass panel", "Something hit it from the inside, more than once.", O + "GlassPanelCracked", draw=(1.15, 1.15), multi=True, kind="Impassable")
+prop("GlassBroken", "broken glass panel", "All of the glass is on the outside.", O + "GlassPanelBroken", draw=(1.15, 1.15), multi=True)
 prop("Mural", "mural", "A meadow in the sun, peeling off the wall.", O + "Mural", (4, 1), (4, 1.09), scrap=0)
 prop("QuiltedPod", "quilted cryptosleep pod", "Somebody laid a patchwork quilt over it.", O + "QuiltedPod", (1, 2), (2, 2))
 prop("StoppedClock", "stopped clock", "It stopped long ago, at the same minute as the others.", O + "StoppedClock", draw=(.9, .9), scrap=2)
