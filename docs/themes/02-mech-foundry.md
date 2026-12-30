@@ -48,6 +48,33 @@ loudest thing the player can do.
 Clues, five each as in the vaults: the order board, the shift clock (whose names are on it), the reject bin (what gets thrown away), the
 foreman's booth, and what has been carved or scratched on the line itself.
 
+## The three stories in full
+### 1. The last order (proposed)
+An army losing a war ordered 100,000 mechs and was wiped out. Nobody cancelled. The foundry sends each finished mech to report to a front
+line that is now grass; it stands guard until it wears out. The counter reads 99,788 and it has asked for confirmation every day for 300 years.
+Who collects (the owner asked if anyone still could): a relief ship that left 300 years ago, slower than light, its crew in cryptosleep. For
+them the war was last week. They land when the order is finished, expecting an army and an enemy.
+
+### 2. The workers (**decided**: the owner likes it as told)
+The air went bad and forty people were trapped on shift. The foreman copied their minds into the machines and told them it was a drill. They have
+worked that shift ever since. The strays are the homesick ones, walking home to a town that's gone. The foreman is the crane overhead, the
+only one who knows, and he fights to keep it from them. Ring the bell and let them rest, keep his secret, or give some of them bodies.
+
+### 3. Building for itself
+Out of orders, the foundry began to think, and is building itself a body in the last hall. The strays are its eyes, sent for steel.
+**Decided (owner):** the one part it can't make is the AI core to hold its mind. Completing one takes a scan of a human mind, and the scan kills.
+- **Sacrifice a pawn:** the core is whole. The player gets the robot, which can take that pawn's place and has all the advantages of a mech.
+  Everyone in the colony is upset that somebody was sacrificed.
+- **Refuse to:** the player can help it make a lesser core instead. It moves its mind across, finds out too late that the core won't
+  hold it, and goes insane.
+**Proposed:**
+- The two scans work like Biotech's ripscanner (kills) and softscanner (leaves the person sick for a while). Without Biotech the foundry has its own machine.
+- The robot keeps the scanned pawn's skills, and now and then something of their manner. It isn't them, and it says so.
+- Mood: worst for friends and family, mild for a hated prisoner, none for psychopaths. A volunteer is possible, and hurts less.
+- The lesser core's failure can be foreseen: the reject bin holds earlier cores, each with a mind that came apart. The foundry is too hopeful to mention them.
+- The insane one is the boss fight, in a body that is nearly finished, with the line running wild round it.
+- A third way out: do neither, and leave it dreaming or break it asleep.
+
 ## Rooms
 Scrap yard (way in, crushers) - smelter - press line - assembly - paint shop - reject bin - foreman's booth - canteen that still lays 40
 places - parts store (loot) - loading bay - last hall.
