@@ -3,7 +3,7 @@
   <name>SloppyMods Adventures</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.adventures</packageId>
-  <modVersion>0.9.19</modVersion>
+  <modVersion>0.9.20</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -35,7 +35,7 @@
     <li>VanillaExpanded.VFEMedical</li>
     <li>VanillaExpanded.VFEPropsandDecor</li>
   </loadAfter>
-  <description>Build 0.9.19
+  <description>Build 0.9.20
 
 Random adventures with designed dungeons, ruins, caverns and landmarks, each with a story to work out.
 
