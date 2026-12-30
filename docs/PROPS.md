@@ -23,3 +23,22 @@ curtain `VFEPD_WoodenDivider`, whiteboard `VFEPD_ResearchStructure`, vases `VFEP
 Good dressing besides: floor signs (`VFEPD_LargeDecalWordMorgue`, `...WordHospital`, `VFEPD_DecalWarning*`), `VFEPD_ManyDocs`,
 `VFEPD_AssortedVials*`, `VFEPD_Beakers`, `VFEPD_FoodTrolley`, `VFEPD_WineRack`, `VFEPD_WoodenMirror`, `VFEPD_Cardboard*`,
 `VFEPD_MopBucket`, `VFEPD_FilthBones`, consoles and displays, `VFEPD_VentilationShaft`, `VFEPD_Lockers`.
+
+Placing one of its props charges the player silver (`VFEProps.Building_SubstractsSilver`). Set the public field `swappingMap` to
+true on the thing before spawning it, and it doesn't.
+
+## Other mods whose props may be used
+**Decided:** the owner allows dependencies on these. All need Vanilla Expanded Framework, and all support 1.7.
+- Furniture `VanillaExpanded.VFECore`: `Seat_Bench` (station), `Bed_Simple` (bunk rooms), `Misc_FileCabinet`, `Joy_Piano`,
+  `Joy_RouletteTable`, `Table_Royal*`, `VFE_RoyalLamp`, `VFE_DeskLamp`, old radios and computers.
+- Medical `VanillaExpanded.VFEMedical`: `Facility_IVDrip`, `Bed_OperatingTable`, `Bed_CryptoBed`, `Facility_VitalsCentre`,
+  `Facility_ResearchCounter`, `VFEM_Wall_Sterile`.
+- Production `VanillaExpanded.VFEProduction`: `VFE_DrugCabinet` and the other cabinets.
+- Security `VanillaExpanded.VFESecurity` (MIT): `VFES_BarbedWire`, `VFES_Trench`, `VFES_Dugout`, `VFES_AmmoCrate` for the Fort.
+- Spacer `VanillaExpanded.VFESpacer` and Power `VanillaExpanded.VFEPower` (nuclear plant for Reactor Zero, crematorium).
+**Proposed:** require the Framework, Furniture, Medical and Props and Decor; use the other four when installed.
+Real furniture gives real things: strip or lock what a player shouldn't get for free (advanced beds, vanometric cells).
+
+## Drawing the rest
+Gemini draws them flat (style text in GEMINI_PROMPTS.md), then `Source/Art/cut_sheet.py` cuts the sheet up, turns blue-gray to
+gray and outlines to black, to match the game. Done: `Source/Art/vault_props/` (eight hospital and lab props, front view).
