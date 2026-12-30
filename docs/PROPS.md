@@ -44,8 +44,18 @@ All need Vanilla Expanded Framework, and all support 1.7.
 Some of these mods hold two sets of textures (`Textures/NewThings` and `Textures/Things`): use the path their own current defs name,
 and check it at load, so an update that moves a file gives a warning and a stand-in, not a pink square.
 
+## The game's own ruins (Odyssey)
+**Decided:** Odyssey's art is to be used. The game's texture paths are the same as in the art source, so it is borrowed by path too, and
+needs only the DLC. Most useful, under `Things/Building/`: `Ancient/House/*` (rusted beds, lockers, filing cabinet, broken TV, bath,
+shower, fridge, plant pots), `Ancient/BlastDoor/*` (the welded door), `Ancient/EmergencyLight/*`, `AncientHatch/*` and
+`AncientHatchExit/*` (hatch and ladder: the way down without power), `Ancient/OpenableContainers/*` (safe, medicine pallet,
+crates, open and shut), `Ancient/DestroyedConsole/*`, `Ancient/Workbenches/*` (wrecked lab and research benches),
+`Ancient/Shop/*`, `Ancient/DrillPlatform/*` and `Ancient/Excavator/*` (the Dig), `RubblePile/*`.
+**Proposed:** require Odyssey.
+Its ruined look sets the style: green-gray paint, warm gray panels, flat rust patches, dark chips. Clean textures from the furniture
+mods get a green-gray tint (`color` on our own def) and a rust overlay of ours, so a room doesn't mix new and centuries old.
+
 ## Drawing the rest
 **The owner found Gemini's props about 80% right.** The rest are drawn as vector shapes by `Source/Art/draw_props.py`, following rules
-measured from the real textures: neutral grays with a soft sheen, thin mid-gray edges inside, a flat darker strip for the front,
-one even black outline round the silhouette only. Output: `Source/Art/vault_props/` (front view so far).
+measured from the game's ancient furniture (written at the top of the script). Output: `Source/Art/vault_props/` (front view so far).
 Gemini is still useful for ideas; `cut_sheet.py` cuts its sheets up.
