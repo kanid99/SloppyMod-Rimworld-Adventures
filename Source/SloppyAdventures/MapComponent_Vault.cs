@@ -152,7 +152,7 @@ namespace SloppyAdventures
             Add(mother, "Red", false);
             Add(child, "Green", true);
             for (int n = 3; n < vault.sleepers; n++)
-                Add(Make(folk), n % 3 == 0 ? "Red" : n % 3 == 1 ? "Amber" : "Green", n % 3 == 0 || n == 4);
+                Add(Make(folk), n % 3 == 0 ? "Red" : n % 3 == 1 ? "Amber" : "Green", n % 3 == 0 || n == 4 || n == 7);
             doctorName = doctor.Name.ToStringFull;
             motherName = mother.Name.ToStringFull;
             childName = child.Name.ToStringFull;

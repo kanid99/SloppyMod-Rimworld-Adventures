@@ -44,3 +44,6 @@ Decisions Claude made alone while the owner was away (2026-12-30, from 16:14). S
 26. **Following home:** only if woken. 4-13 days later, between 23:00 and 4:00, once 60% of the colony is asleep. If the one it hides in lives in the colony, it
     comes out of them there; otherwise it starts beside a sleeper. One odd message a day and a half before. The letter comes 750 ticks (about 18 minutes) late. Strength
     is half the colony's usual threat. Killing the one it hides in first ends it.
+27. **Stopped adding vaults at three** until one has been played: they share the same code, so one mistake would be in all of them.
+28. **Mech Foundry drafted** (themes/02-mech-foundry.md) as a proposal only, with three questions at the end.
+29. **Gemini not used this time.** The game's ruins, the furniture mods and our own drawings covered everything the three vaults needed.

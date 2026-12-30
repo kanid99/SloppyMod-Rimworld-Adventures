@@ -1,6 +1,17 @@
 # Design
 
-**Decided** means the owner asked for it or agreed to it. **Proposed** means suggested and not yet confirmed. No code yet.
+**Decided** means the owner asked for it or agreed to it. **Proposed** means suggested and not yet confirmed.
+Decisions made alone are in DECISIONS.md until the owner has looked at them.
+
+## Built so far
+
+| Vault | Story | Picture |
+|---|---|---|
+| The Plague Hospital | Quarantine | images/plague_hospital.png |
+| The Fort | Betrayal | images/the_fort.png |
+| The Watchtower | One of them isn't right | images/the_watchtower.png |
+
+Not run in the game yet. The other nine vaults are designed only, and so are the injector, the plague outbreak, three levels, the lift and the Sentinel.
 
 ## Decided
 
@@ -23,7 +34,7 @@
 
 ## Themes
 
-1. Sealed Vault (themes/01-sealed-vault.md, 01-vault-moods.md)  2. Mech Foundry  3. Hive Cathedral  4. The Last Broadcast
+1. Sealed Vault (themes/01-sealed-vault.md, 01-vault-moods.md)  2. Mech Foundry (themes/02-mech-foundry.md, proposed)  3. Hive Cathedral  4. The Last Broadcast
 5. Pirate King's Hoard  6. The Fallen Noble  7. Toxic Works  8. Crypt of the First King  9. The Dragon's Mountain
 10. The Sunken Temple  11. The Witch's Wood  12. Dwarfhold  13. The Living Labyrinth  14. The Archotech Oracle
 15. Derelict Station  16. Generation Ship  17. The Clone Lab  18. Reactor Zero  19. The Quiet AI  20. Frozen Expedition
