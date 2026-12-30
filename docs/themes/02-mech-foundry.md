@@ -49,7 +49,7 @@ Clues, five each as in the vaults: the order board, the shift clock (whose names
 foreman's booth, and what has been carved or scratched on the line itself.
 
 ## The three stories in full
-### 1. The last order (proposed)
+### 1. The last order (**decided**, with the relief ship)
 An army losing a war ordered 100,000 mechs and was wiped out. Nobody cancelled. The foundry sends each finished mech to report to a front
 line that is now grass; it stands guard until it wears out. The counter reads 99,788 and it has asked for confirmation every day for 300 years.
 Who collects (the owner asked if anyone still could): a relief ship that left 300 years ago, slower than light, its crew in cryptosleep. For
@@ -67,13 +67,23 @@ Out of orders, the foundry began to think, and is building itself a body in the 
   Everyone in the colony is upset that somebody was sacrificed.
 - **Refuse to:** the player can help it make a lesser core instead. It moves its mind across, finds out too late that the core won't
   hold it, and goes insane.
+- **Terminate its program:** its life ends and everything shuts down. The data drive can then be removed safely and analyzed at a research bench for
+  a large amount of research.
+- **Who wakes in the robot (after a sacrifice):** 50-50.
+  - Both minds together: the human lives on beside the AI. It has the human's skills and the mech's body, and the colony's mood penalty is much smaller.
+  - The AI alone: the human is gone, and the full mood penalty applies.
+- Either way the robot joins and is loyal for good. It has a mech's body but works like a human colonist. It needs no food, sleep or anything
+  else, and has a permanent +200 mood so that its mood never needs managing.
 **Proposed:**
 - The two scans work like Biotech's ripscanner (kills) and softscanner (leaves the person sick for a while). Without Biotech the foundry has its own machine.
-- The robot keeps the scanned pawn's skills, and now and then something of their manner. It isn't them, and it says so.
+- Nobody can tell beforehand which of the two will wake, and the foundry says so honestly.
+- Both minds: it keeps the human's name, skills, traits and family ties. AI alone: it picks a name, is very good at crafting and construction, and
+  has to learn the rest from nothing.
 - Mood: worst for friends and family, mild for a hated prisoner, none for psychopaths. A volunteer is possible, and hurts less.
+- It's repaired, not doctored. No random inspirations, which a mood that high would otherwise bring on all the time.
+- Terminating it: the drive gives about one and a half average projects' worth, more than solving the puzzle does. It asks once, politely, not to be. Kind colonists mind.
 - The lesser core's failure can be foreseen: the reject bin holds earlier cores, each with a mind that came apart. The foundry is too hopeful to mention them.
 - The insane one is the boss fight, in a body that is nearly finished, with the line running wild round it.
-- A third way out: do neither, and leave it dreaming or break it asleep.
 
 ## Rooms
 Scrap yard (way in, crushers) - smelter - press line - assembly - paint shop - reject bin - foreman's booth - canteen that still lays 40
