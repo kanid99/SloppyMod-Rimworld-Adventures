@@ -12,15 +12,23 @@ still working for, then chooses what happens to the line.
    transceiver is extracted as before. Each one tells some of the story.
 5. Once three transceivers have been analyzed, the place they all signal to can be triangulated. That is the foundry.
 
-**Proposed:**
-- What the stray does before it breaks down hints at the truth: it stands at the edge of the map facing one way as if on guard (the last order), does
-  small jobs nobody asked for and waits to be thanked (the workers), or picks up loose steel and stacks it (building for itself).
-- Each location shows where that mech was going and why, so the three stories can be told apart before the foundry is reached.
-- Each analysis narrows a circle on the world map; the third closes it to one tile.
-- The locations don't run out: a broken transceiver can't be lost for good, so the trail can always be finished.
-- Killing the stray early makes the mechs at the three locations likelier to be hostile.
+6. The stray's own transceiver counts as one of the three, so two of the three locations are enough. The third is there for more story.
+7. What the stray does before it breaks down hints at the truth: it stands at the edge of the map facing one way as if on guard (the last
+   order), does small jobs nobody asked for and waits to be thanked (the workers), or picks up loose steel and stacks it (building for itself).
+8. Each location shows where that mech was going and why, so the three stories can be told apart before the foundry is reached.
+9. Each analysis narrows a circle on the world map; the last closes it to one tile.
+10. If a transceiver is destroyed, another signal turns up, so the trail can always be finished.
+11. Killing the stray makes the mechs at the locations likelier to be hostile. Letting it break down by itself makes more of them already broken.
 
-**Open:** does the first transceiver count as one of the three (so one location can be skipped), or are all three locations needed?
+**Decided: the mechanitor's way (Biotech).** A mechanitor can try to take control of the stray. It always fails, because something else is already
+giving it orders. In failing, the mechanitor starts to pick up the signal themselves, and that stands in for the third transceiver. It only
+works if they tried while the stray was still running.
+As understood: stray + mechanitor + one location is enough, instead of stray + two locations.
+
+**Proposed:**
+- The attempt is a right-click order on the stray, a few seconds' work at close range. The failure letter is a clue too: "It already has an overseer."
+- If that mechanitor dies or leaves before the foundry is found, the bearing is lost and a third transceiver is needed after all.
+- The mechanitor goes on hearing the signal: clearer near a location, and in the foundry they sense when its mood changes (working, looking, angry).
 
 ## The feel
 Heat and rhythm. The line moves on a beat, and the whole place can be learned by ear: press, press, hiss, turn. Stopping it is the
