@@ -23,7 +23,7 @@ def pair(t, d=(1, 1)):
     v = [float(x) for x in t.strip("()").split(",")]; return (v[0], v[-1])
 TEX = [R + "/Textures"] + [p for e in EXTRA for p in glob.glob(e + "/**/Textures", recursive=True) + glob.glob(e + "/Game art source - *", recursive=False)]
 def texture(name, rot):
-    t = val(name, "graphicData/texPath") or ""; side = {"N": "_north", "S": "_south", "E": "_east", "W": "_east"}[rot]
+    t = (val(name, "graphicData/texPath") or "").replace("RustedBarbedWireFence_Atlas", "AncientRazorWire"); side = {"N": "_north", "S": "_south", "E": "_east", "W": "_east"}[rot]
     for r in TEX:
         for c in (t + side, t, t + "A", t + "_south", t + "_north"):
             if os.path.isfile(f"{r}/{c}.png"): return Image.open(f"{r}/{c}.png").convert("RGBA")
@@ -34,7 +34,7 @@ def main(vault, out, T=40):
     keys = {}
     for li in pal.find("keys"):
         p = li.text.split(); keys[p[0]] = (p[1], p[2], float(p[3]) if len(p) > 3 else 1)
-        if p[1] != "machine" and p[1] not in defs: bad.append("palette: no such thing as " + p[1])
+        if p[1] not in ("machine", "skeleton") and p[1] not in defs: bad.append("palette: no such thing as " + p[1])
     grid = [["_"] * W for _ in range(H)]; solid = set(); things = []; used = set()
     rooms = []
     for li in v.find("rooms"):
@@ -54,7 +54,7 @@ def main(vault, out, T=40):
                     if c in ".,": continue
                     if c not in keys: bad.append(f"{ver.text}: unknown letter {c}"); continue
                     used.add(c); n, rot, ch = keys[c]
-                    if n == "machine": continue
+                    if n in ("machine", "skeleton"): continue
                     sx, sy = (int(a) for a in pair(val(n, "size"))); sx, sy = (sy, sx) if rot in "EW" else (sx, sy)
                     for b in range(sy):
                         for a in range(sx):
@@ -69,7 +69,7 @@ def main(vault, out, T=40):
         pick = random.choice([d.text for d in li.find("versions")]); d = defs[pick]
         for j, r in enumerate(x_.text for x_ in d.find("rows")):
             for i, c in enumerate(r):
-                if c in keys and (random.random() < keys[c][2]): things.append((x + i, y + j, *keys[c][:2]))
+                if c in keys and (random.random() < keys[c][2]): things.append((x + i, y + j, *keys[c][:2]) if keys[c][0] != "skeleton" else (x + i, y + j, "~dead", "S"))
         for m in (d.find("mess") if d.find("mess") is not None else []):
             n, k = m.text.split()
             for _ in range(int(k)): things.append((x + random.randrange(w), y + random.randrange(h), "~" + n, "S"))
@@ -131,7 +131,7 @@ def main(vault, out, T=40):
         t = t.resize((max(1, int(dx * T)), max(1, int(dy * T))), Image.LANCZOS)
         if rot == "N" and "Arrow" in n: t = t.rotate(0)
         im.paste(t, (int(cx - t.width / 2), int(cy - t.height / 2)), t)
-        if "Casket" in n: tag = Image.open(R + "/Textures/SloppyAdventures/Props/Tag.png").resize((17, 17)); im.paste(Image.new("RGB", (17, 17), random.choice(["#5c9e52", "#d99e33", "#b8382e"])), (int(cx + 1), int(cy + 8)), tag)
+        if "SleeperCasket" in n: tag = Image.open(R + "/Textures/SloppyAdventures/Props/Tag.png").resize((17, 17)); im.paste(Image.new("RGB", (17, 17), random.choice(["#5c9e52", "#d99e33", "#b8382e"])), (int(cx + 1), int(cy + 8)), tag)
     im.save(out)
     if missing: print("no picture here for:", ", ".join(sorted(missing)))
     print("\n".join(dict.fromkeys(bad)) or "no problems"); return not bad

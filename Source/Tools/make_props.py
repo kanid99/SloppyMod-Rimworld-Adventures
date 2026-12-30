@@ -41,6 +41,9 @@ prop("DeadLamp", "dead lamp", "It needs the vault's power.", "Things/Building/Ru
       <li Class="CompProperties_Glower"><glowRadius>9</glowRadius><glowColor>(205,214,190,0)</glowColor></li>
     </comps>''')
 prop("OldChair", "waiting chair", "One of a row, all facing the same way.", "Things/Building/Furniture/DiningChair", draw=(1, 1), multi=True, color="(120,126,116)", scrap=4)
+prop("WhiteFlag", "white flag", "A bedsheet on a broom handle. There are eleven holes in it.", O + "WhiteFlag", draw=(1.6, 1.6), scrap=0)
+prop("Casings", "spent casings", "Hundreds of them, swept into heaps by somebody tidy.", O + "Casings", draw=(1.1, 1.1), kind="Standable", scrap=0, flat=True)
+prop("MessTable", "mess table", "Bolted steel, with the cups still on it.", O + "MessTable", (2, 1), (2, 1.1), scrap=10)
 # --- the big machines from Medical Solutions, wrecked
 W = [("mri", "wrecked MRI", (2, 4), 40), ("radiotherapy", "wrecked radiotherapy machine", (3, 3), 40), ("hyperbaric", "wrecked hyperbaric chamber", (2, 3), 30), ("rehab", "wrecked walking frame", (2, 3), 20), ("vaccine_lab", "wrecked vaccine bench", (3, 2), 25), ("life_support", "wrecked life support machine", (2, 1), 15), ("dialysis", "wrecked dialysis machine", (1, 1), 12), ("surgical_robot", "wrecked surgical robot", (2, 1), 20), ("sterilizer", "wrecked sterilizer", (2, 1), 12), ("defibrillator", "wrecked defibrillator", (1, 1), 10), ("incubator", "wrecked incubator", (1, 1), 10)]
 def nogreen(im):

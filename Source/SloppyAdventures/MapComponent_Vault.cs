@@ -41,6 +41,8 @@ namespace SloppyAdventures
         readonly List<Pawn> people = new List<Pawn>(), sick = new List<Pawn>();
         readonly List<string> tags = new List<string>();
         /// <summary>For the clues, which outlast the people: names, and everybody who came in ill.</summary>
+        public List<Pawn> ashamed = new List<Pawn>();
+        bool thanked;
         public string warden, doctorName, motherName, childName, illNames;
         List<Pawn> waiting;
         HashSet<IntVec3> foul;
@@ -65,6 +67,40 @@ namespace SloppyAdventures
         public void MakePeople()
         {
             warden = NameOnly();
+            if (vault.story == "Betrayal")
+                MakeTraitors();
+            else
+                MakeSick();
+            waiting = people.InRandomOrder().ToList();
+        }
+
+        /// <summary>Everyone here signed the order but one, and a few have been ashamed of it ever since.</summary>
+        void MakeTraitors()
+        {
+            Faction folk = GameComponent_Sleepers.Folk();
+            for (int n = 0; n < vault.sleepers; n++)
+            {
+                Pawn p = null;
+                for (int t = 0; t < 8 && (p == null || p.WorkTagIsDisabled(WorkTags.Violent)); t++)
+                    p = Make(folk, null, Rand.Range(22f, 50f));
+                foreach (SkillDef d in new[] { SkillDefOf.Shooting, SkillDefOf.Melee, n % 2 == 0 ? SkillDefOf.Construction : SkillDefOf.Crafting })
+                {
+                    SkillRecord r = p.skills.GetSkill(d);
+                    if (!r.TotallyDisabled)
+                        r.Level = Mathf.Max(r.Level, Rand.RangeInclusive(6, 11));
+                }
+                Add(p, null, false);
+                if (n == 1 || n > 1 && Rand.Chance(0.08f))
+                    ashamed.Add(p);
+            }
+            doctorName = people[0].Name.ToStringFull;    // gave the order
+            motherName = people[1].Name.ToStringFull;    // wouldn't fire
+            childName = people[2].Name.ToStringFull;     // kept the lists
+            illNames = people.Where(p => p != people[1]).Select(p => p.Name.ToStringShort).ToCommaList(true);
+        }
+
+        void MakeSick()
+        {
             Pawn doctor = null, mother, child;
             Faction folk = GameComponent_Sleepers.Folk();
             for (int n = 0; n < 12 && (doctor == null || doctor.WorkTagIsDisabled(WorkTags.Caring)); n++)
@@ -88,7 +124,6 @@ namespace SloppyAdventures
             motherName = mother.Name.ToStringFull;
             childName = child.Name.ToStringFull;
             illNames = sick.Select(p => p.Name.ToStringFull).ToCommaList(true);
-            waiting = people.InRandomOrder().ToList();
         }
 
         static string NameOnly()
@@ -125,6 +160,16 @@ namespace SloppyAdventures
             Pawn p = waiting.Pop();
             casket.TryAcceptThing(p, false);
             casket.tag = tags[people.IndexOf(p)];
+        }
+
+        /// <summary>Somebody woke. In a vault of traitors, they have a story ready about the bodies.</summary>
+        public void Woke(List<Pawn> woken)
+        {
+            GameComponent_Sleepers.Track(woken, p => vault.story != "Betrayal" ? 0 : ashamed.Contains(p) ? 2 : 1);
+            if (vault.story != "Betrayal" || thanked || woken.Count == 0)
+                return;
+            thanked = true;
+            Find.LetterStack.ReceiveLetter("SlopAdv_ThanksLabel".Translate(), (ashamed.Contains(woken[0]) ? "SlopAdv_ThanksAshamed" : "SlopAdv_Thanks").Translate(woken[0].Named("PAWN")), LetterDefOf.NeutralEvent, woken[0]);
         }
 
         // ---------------------------------------------------------------- clues
@@ -178,7 +223,7 @@ namespace SloppyAdventures
                 return;
             }
             string learned = GameComponent_Sleepers.GiveResearch(Rand.Range(0.1f, 0.3f));
-            Find.LetterStack.ReceiveLetter("SlopAdv_RightLabel".Translate(), ("SlopAdv_Right_" + story).Translate(warden, doctorName) + "\n\n" + learned, LetterDefOf.PositiveEvent);
+            Find.LetterStack.ReceiveLetter("SlopAdv_RightLabel".Translate(), ("SlopAdv_Right_" + vault.textKey).Translate(warden, doctorName) + "\n\n" + learned, LetterDefOf.PositiveEvent);
             Site site = hatch == null || hatch.Map == null ? null : hatch.Map.Parent as Site;
             if (site != null)
                 QuestUtility.SendQuestTargetSignals(site.questTags, "VaultSolved", site.Named("SUBJECT"));
@@ -271,6 +316,8 @@ namespace SloppyAdventures
             Scribe_Values.Look(ref guessed, "guessed");
             Scribe_Values.Look(ref warned, "warned");
             Scribe_Values.Look(ref dead, "dead");
+            Scribe_Values.Look(ref thanked, "thanked");
+            Scribe_Collections.Look(ref ashamed, "ashamed", LookMode.Reference);
             Scribe_Values.Look(ref warden, "warden");
             Scribe_Collections.Look(ref clues, "clues", LookMode.Value);
             Scribe_Collections.Look(ref machines, "machines", LookMode.Reference);
@@ -282,6 +329,7 @@ namespace SloppyAdventures
                 return;
             clues = clues ?? new List<string>();
             machines = machines ?? new List<Lord>();
+            ashamed = ashamed ?? new List<Pawn>();
         }
     }
 }

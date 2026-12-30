@@ -169,6 +169,27 @@
     </comps>
   </ThingDef>
 
+  <ThingDef ParentName="SlopAdv_Barrier">
+    <defName>SlopAdv_ArmoryDoor</defName>
+    <label>armory door</label>
+    <description>A steel door with a cartridge stencilled on it. The lock has a keyhole, and nobody has the key.</description>
+    <graphicData>
+      <texPath>SloppyAdventures/Props/ArmoryDoor</texPath>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+    </statBases>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Barrier">
+        <task>Break the lock</task>
+        <ticks>3500</ticks>
+        <skill>Crafting</skill>
+        <xp>500</xp>
+        <warning>Locked.</warning>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- the generator -->
   <ThingDef ParentName="SlopAdv_Prop">
     <defName>SlopAdv_VaultGenerator</defName>
@@ -202,7 +223,7 @@
   </ThingDef>
 
   <!-- the sleepers -->
-  <ThingDef ParentName="BuildingBase">
+  <ThingDef Name="SlopAdv_SleeperCasketBase" ParentName="BuildingBase">
     <defName>SlopAdv_SleeperCasket</defName>
     <label>tagged cryptosleep casket</label>
     <description>A cryptosleep casket, still running after all this time. A coloured tag hangs from the handle: green for well, amber for not sure, red for ill.</description>
@@ -249,6 +270,32 @@
       </li>
     </comps>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_SleeperCasketBase">
+    <defName>SlopAdv_PlainCasket</defName>
+    <label>cryptosleep casket</label>
+    <description>A cryptosleep casket, still running after all this time. The name plate has been polished.</description>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_Prop">
+    <defName>SlopAdv_WeaponLocker</defName>
+    <label>weapon locker</label>
+    <description>A steel locker with a number on it, still shut.</description>
+    <graphicData>
+      <texPath>SloppyAdventures/Props/WeaponLocker</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_WeaponLocker">
+        <task>Open the locker</task>
+        <ticks>1200</ticks>
+        <skill>Crafting</skill>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- the five clues of The Plague Hospital -->
@@ -366,6 +413,120 @@
         <key>WardenDesk</key>
         <task>Read what's on the desk</task>
         <ticks>600</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- the five clues of The Fort -->
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_Order</defName>
+    <label>commander's desk</label>
+    <description>A single sheet of paper lies in the middle of it, under glass.</description>
+    <graphicData>
+      <texPath>Things/Building/Ancient/Workbenches/AncientSimpleResearchBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>Order</key>
+        <task>Read the order</task>
+        <ticks>500</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_Letter</defName>
+    <label>unsent letter</label>
+    <description>It was folded small and pushed under a mattress. There is a torn-off badge with it.</description>
+    <graphicData>
+      <texPath>Things/Building/WorkshopProps/VFEPD_ManyDocs/VFEPD_ManyDocs</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0</fillPercent>
+    <pathCost>0</pathCost>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>Letter</key>
+        <task>Read the letter</task>
+        <ticks>400</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_DoorCamera</defName>
+    <label>door camera console</label>
+    <description>The last recording has been played so often that the picture is worn away.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/AncientTerminal/AncientTerminal</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>DoorCamera</key>
+        <task>Play the recording</task>
+        <ticks>700</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_TwoLists</defName>
+    <label>admissions file</label>
+    <description>Two folders for the same day. One is a good deal thinner.</description>
+    <graphicData>
+      <texPath>Things/Building/Ancient/House/RustedFilingCabinet</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>TwoLists</key>
+        <task>Compare the lists</task>
+        <ticks>600</ticks>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_ClueBase">
+    <defName>SlopAdv_Clue_Bags</defName>
+    <label>small suitcase</label>
+    <description>The smallest bag in the room, set apart from the rest.</description>
+    <graphicData>
+      <texPath>SloppyAdventures/Props/Luggage</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="SloppyAdventures.CompProperties_Clue">
+        <key>Bags</key>
+        <task>Look inside</task>
+        <ticks>300</ticks>
         <skill>Intellectual</skill>
       </li>
     </comps>

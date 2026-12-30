@@ -11,6 +11,8 @@ namespace SloppyAdventures
     {
         /// <summary>What really happened here: one of Vault.Stories.</summary>
         [NoTranslate] public string story;
+        /// <summary>Which of the truths in the language file belongs to this vault: SlopAdv_Right_(this).</summary>
+        [NoTranslate] public string textKey;
         public IntVec2 size;
         public VaultPaletteDef palette;
         public List<VaultRoom> rooms = new List<VaultRoom>();
@@ -67,7 +69,7 @@ namespace SloppyAdventures
             public ThingDef thing;
             public Rot4 rot;
             public float chance = 1f;
-            public bool machine;
+            public bool machine, skeleton;
         }
 
         public TerrainDef floor;
@@ -83,8 +85,8 @@ namespace SloppyAdventures
                 foreach (string line in keys)
                 {
                     string[] p = line.Split(' ');
-                    Key k = new Key { machine = p[1] == "machine" };
-                    if (!k.machine)
+                    Key k = new Key { machine = p[1] == "machine", skeleton = p[1] == "skeleton" };
+                    if (!k.machine && !k.skeleton)
                     {
                         k.thing = DefDatabase<ThingDef>.GetNamedSilentFail(p[1]);
                         if (k.thing == null)
@@ -112,6 +114,7 @@ namespace SloppyAdventures
         public static ThingDef SlopAdv_WeldedDoor;
         public static SitePartDef SlopAdv_SealedVault;
         public static FactionDef SlopAdv_Sleepers;
+        public static FactionDef SlopAdv_Traitors;
         public static PawnKindDef SlopAdv_Sleeper;
         public static HediffDef SlopAdv_FeverWeakness;
 

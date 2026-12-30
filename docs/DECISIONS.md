@@ -25,3 +25,12 @@ Decisions Claude made alone while the owner was away (2026-12-30, from 16:14). S
 15. **The ill wake too weak to stand** (new: "fever weakness"), so they can be rescued to a bed or sleeping spot and treated. Before this, a sick stranger still on
     their feet couldn't be put to bed at all. It passes once immunity reaches 60%.
 16. **Sleepers never die by the game's hidden "dead when downed" roll,** which would have killed some of them the moment they woke. Plague can still kill them.
+17. **Second vault: The Fort (Betrayal),** so that "a sickness" isn't always the right answer. Chosen over the other three because the game's own military ruins
+    furnish it. The people let in were shot in the hall; the few who got out welded the door.
+18. **Betrayal numbers:** one sleeper refused to sign and is loyal; each other has an 8% chance of being ashamed. 85% of families ask to join. They strike 10-25 days
+    after the first joins, when at least 60% of them are awake at home (after 3 more days, with whoever there is). Unarmed ones have a hidden autopistol. They may
+    steal, kidnap and run.
+19. **Fair warning:** a letter about whispers 2.5 days before, and a 60% chance that an ashamed one names them half a day before. Arrested, sold or enslaved
+    plotters are out of it.
+20. **The sleepers lie on waking** ("raiders with a white flag"), unless the first one woken is one of the ashamed.
+21. **Real loot in The Fort:** two weapon lockers with 1-2 industrial or spacer guns each (150-1,600 silver), behind a locked armory door.

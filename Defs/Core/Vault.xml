@@ -125,7 +125,7 @@
     </stages>
   </HediffDef>
 
-  <FactionDef ParentName="FactionBase">
+  <FactionDef Name="SlopAdv_SleepersBase" ParentName="FactionBase">
     <defName>SlopAdv_Sleepers</defName>
     <label>vault sleepers</label>
     <description>People who went to sleep in a vault long ago. Whoever they belonged to is gone.</description>
@@ -160,6 +160,18 @@
         </categories>
       </li>
     </backstoryFilters>
+  </FactionDef>
+
+  <!-- Sleepers who turned on the colony that took them in. -->
+  <FactionDef ParentName="SlopAdv_SleepersBase">
+    <defName>SlopAdv_Traitors</defName>
+    <label>vault traitors</label>
+    <description>People from a sealed vault who were taken in by a colony, and then turned on it.</description>
+    <pawnSingular>traitor</pawnSingular>
+    <pawnsPlural>traitors</pawnsPlural>
+    <categoryTag>SlopAdv_Traitors</categoryTag>
+    <fixedName>Vault traitors</fixedName>
+    <permanentEnemy>true</permanentEnemy>
   </FactionDef>
 
   <PawnKindDef>

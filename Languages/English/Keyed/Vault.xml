@@ -8,6 +8,13 @@
   <SlopAdv_Clue_MorgueLedger>Every line is the same but for the name and the hour: "Fever. Fever. Fever."\n\nNobody was shot, and nobody was stabbed. The last pages have no names, only counts. After the last count somebody wrote: "No room. Use the corridor."</SlopAdv_Clue_MorgueLedger>
   <SlopAdv_Clue_WardenDesk>The doctor's chart, in small square writing:\n"Never mind the tags. The ones who carry it are {3}. {1} is well. She changed her tag with the child's, so that {2} would be woken with the healthy ones. I saw it and said nothing. Whoever you are: wake {2} with medicine in your hand."\n\nThe warden's log, last entry:\n"All twelve are under, sick and well together, because none of us could bear to sort them. I'm taking the torch and going out the front. If the door can be opened from outside, somebody will open it too soon. I had a cough this morning. {4}."</SlopAdv_Clue_WardenDesk>
 
+  <!-- The Fort. 0 commander, 1 the one who wouldn't fire, 2 who kept the lists, 3 everyone who signed, 4 who led the people outside, 5 dead in the hall -->
+  <SlopAdv_Clue_Order>One page, typed, with a signature under every line:\n\n"The second list is to be let in as far as the hall and no farther. There is air for twelve. Nobody is to be told beforehand, inside or out. We do this together so that nobody can say afterwards it was somebody else.\n\n{0}, commanding."\n\nBelow are the others: {3}.\n\nOne line has been left empty.</SlopAdv_Clue_Order>
+  <SlopAdv_Clue_Letter>"They made me stand at the gun with the rest. I had my hands on it the whole time and I didn't fire it, and nobody noticed until they counted the casings.\n\nThey were carrying a bedsheet. {4} was holding it up high, so we would see.\n\n{0} says I'll feel differently when we wake up. I'm putting this where I'll find it, in case I do. {1}"</SlopAdv_Clue_Letter>
+  <SlopAdv_Clue_DoorCamera>The hall, from above. The outer door opens. People come in with bags, in a line, two and three together, looking up at the lamps. Somebody in front holds up a white sheet. Then the picture shakes, for a long time.\n\nLater, one more recording, from the door outside. A few people stand close to the camera. {4} says: "Then stay in there." There is a blue light, very bright, moving slowly round the edge of the picture.\n\nThe counter says this was played four hundred and six times.</SlopAdv_Clue_DoorCamera>
+  <SlopAdv_Clue_TwoLists>Both folders have the same date and the same heading: "Admitted".\n\nThe thick one has families in it, with bunk numbers and what each of them is good at. The thin one has twelve names and nothing else. Both are signed by {2}.\n\nThe thick one was stamped "void" the day before anybody arrived.</SlopAdv_Clue_TwoLists>
+  <SlopAdv_Clue_Bags>Pyjamas, folded. A tin whistle. A drawing of a house under the ground, with a sun in it, and everybody's names, and at the top: "OUR NEW HOUSE".\n\nThe label on the bag has a bunk number that doesn't exist.</SlopAdv_Clue_Bags>
+
   <SlopAdv_Tag_Green>Tag: green (well)</SlopAdv_Tag_Green>
   <SlopAdv_Tag_Amber>Tag: amber (not sure)</SlopAdv_Tag_Amber>
   <SlopAdv_Tag_Red>Tag: red (ill)</SlopAdv_Tag_Red>
@@ -30,7 +37,8 @@
   <SlopAdv_WrongLabel>It doesn't fit</SlopAdv_WrongLabel>
   <SlopAdv_WrongText>The longer your people talk it over, the less it fits what they saw. Nobody is sure of anything now, and there's nothing here that would settle it.\n\nThe sleepers can still be woken, or left.</SlopAdv_WrongText>
   <SlopAdv_RightLabel>The truth about the vault</SlopAdv_RightLabel>
-  <SlopAdv_Right_Quarantine>It was plague. Dr. {1} found that cryptosleep stops it but doesn't cure it, so everybody went under, sick and well together. Then {0} went outside, welded the door shut and died beside it, so that nobody would open it too soon.\n\nSome of the people in the caskets are still ill. They need beds and medicine the moment they wake.</SlopAdv_Right_Quarantine>
+  <SlopAdv_Right_PlagueHospital>It was plague. Dr. {1} found that cryptosleep stops it but doesn't cure it, so everybody went under, sick and well together. Then {0} went outside, welded the door shut and died beside it, so that nobody would open it too soon.\n\nSome of the people in the caskets are still ill. They need beds and medicine the moment they wake.</SlopAdv_Right_PlagueHospital>
+  <SlopAdv_Right_Fort>The dead weren't raiders. They were the rest of the people this place was built for. The twelve inside let them into the hall and shot them, because there wasn't air for everyone. All of them but one signed for it.\n\n{0} got back out with a few others. They had no way in and nowhere to go, so they welded the door shut, to keep the twelve where they were.\n\nThe sleepers will say something else. Think hard before you give them the run of your home.</SlopAdv_Right_Fort>
   <SlopAdv_Research>The notes also hold something you can use: {0} points toward {1}.</SlopAdv_Research>
   <SlopAdv_ResearchSaved>The notes also hold something you can use. It will help with whatever your people research next.</SlopAdv_ResearchSaved>
 
@@ -42,11 +50,22 @@
   <SlopAdv_GeneratorOn>Running.</SlopAdv_GeneratorOn>
   <SlopAdv_PowerLabel>Power restored</SlopAdv_PowerLabel>
   <SlopAdv_PowerText>The lamps come on one after another, all the way down the corridor, and the sealed door unlocks.</SlopAdv_PowerText>
-  <SlopAdv_PowerTextMachines>The lamps come on one after another, all the way down the corridor, and the sealed door unlocks.\n\nDeeper in, something heavy stands up. The vault's machines still have their orders: nobody leaves the wards.</SlopAdv_PowerTextMachines>
+  <SlopAdv_PowerTextMachines>The lamps come on one after another, all the way down the corridor, and the sealed door unlocks.\n\nDeeper in, something heavy stands up. The vault's machines still have their orders.</SlopAdv_PowerTextMachines>
   <SlopAdv_FoulLabel>Contaminated ward</SlopAdv_FoulLabel>
   <SlopAdv_FoulText>{PAWN_nameDef} has walked into a ward where the plague was never cleaned up. The longer people stay in this filth, the more likely they are to catch it.\n\nTo make it safe, mark the room as home area and have it cleaned.</SlopAdv_FoulText>
   <SlopAdv_CaughtLabel>Plague: {PAWN_nameDef}</SlopAdv_CaughtLabel>
   <SlopAdv_CaughtText>{PAWN_nameDef} has caught plague in the vault. {PAWN_pronoun} needs rest and good medicine.</SlopAdv_CaughtText>
+
+  <SlopAdv_Empty>Empty.</SlopAdv_Empty>
+  <SlopAdv_ThanksLabel>Awake at last</SlopAdv_ThanksLabel>
+  <SlopAdv_Thanks>{PAWN_nameDef} sits up, laughs, and shakes hands with everyone.\n\n"You got through to us! We thought nobody ever would. Did you see the hall? Raiders. They came with a white flag and guns under their coats. We only just held them. Then their friends welded us in, out of spite. Terrible people.\n\nWe're good workers, all of us. You won't be sorry."</SlopAdv_Thanks>
+  <SlopAdv_ThanksAshamed>{PAWN_nameDef} sits up and looks at the floor for a while before saying anything.\n\n"The others will tell you it was raiders, in the hall. I suppose that's what we'll say." {PAWN_pronoun} doesn't say anything else.</SlopAdv_ThanksAshamed>
+  <SlopAdv_WhisperLabel>Whispers</SlopAdv_WhisperLabel>
+  <SlopAdv_WhisperText>{PAWN_nameDef} and the others from the vault always eat together. Lately they stop talking when somebody else walks in. Yesterday {PAWN_nameDef} asked, as if it didn't matter, who is awake at night and where the guns are kept.</SlopAdv_WhisperText>
+  <SlopAdv_ToldLabel>{PAWN_nameDef} has something to say</SlopAdv_ToldLabel>
+  <SlopAdv_ToldText>{PAWN_nameDef} waits until the room is empty.\n\n"It's tonight, or tomorrow. They're going to do it again. I stood there last time and said nothing. These are the ones:"\n\n{1}\n\nThey can be arrested, sent away, or met with loaded guns.</SlopAdv_ToldText>
+  <SlopAdv_StrikeLabel>Betrayed</SlopAdv_StrikeLabel>
+  <SlopAdv_StrikeText>The people from the vault have done to you what they did to the families in the hall. They've turned on the colony, all together:\n\n{0}</SlopAdv_StrikeText>
 
   <SlopAdv_WokeIll>{PAWN_nameDef} has plague and can't stand. Make a bed or a sleeping spot, then rescue {PAWN_objective} to it.</SlopAdv_WokeIll>
 

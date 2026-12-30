@@ -18,6 +18,8 @@ namespace SloppyAdventures
         {
             public Pawn pawn;
             public int up = -1, wait, asked = -1;
+            /// <summary>1: in on what was done in their vault. 2: ashamed of it.</summary>
+            public int plot;
             public bool helped, leaving;
 
             public void ExposeData()
@@ -28,6 +30,7 @@ namespace SloppyAdventures
                 Scribe_Values.Look(ref asked, "asked", -1);
                 Scribe_Values.Look(ref helped, "helped");
                 Scribe_Values.Look(ref leaving, "leaving");
+                Scribe_Values.Look(ref plot, "plot");
             }
         }
 
@@ -35,6 +38,7 @@ namespace SloppyAdventures
         List<Sleeper> people = new List<Sleeper>();
         /// <summary>Research earned while nothing was being researched.</summary>
         float saved;
+        Conspiracy conspiracy = new Conspiracy();
 
         public GameComponent_Sleepers(Game game)
         {
@@ -48,16 +52,21 @@ namespace SloppyAdventures
         /// <summary>Nobody's people. Neutral to the colony, and enemies of whoever is its enemy.</summary>
         public static Faction Folk()
         {
-            Faction folk = Find.FactionManager.FirstFactionOfDef(AdvDefOf.SlopAdv_Sleepers);
+            return People(AdvDefOf.SlopAdv_Sleepers);
+        }
+
+        public static Faction People(FactionDef def)
+        {
+            Faction folk = Find.FactionManager.FirstFactionOfDef(def);
             if (folk != null)
                 return folk;
-            folk = FactionGenerator.NewGeneratedFactionWithRelations(AdvDefOf.SlopAdv_Sleepers, new List<FactionRelation>(), true);
+            folk = FactionGenerator.NewGeneratedFactionWithRelations(def, new List<FactionRelation>(), true);
             Find.FactionManager.Add(folk);
             foreach (Faction f in Find.FactionManager.AllFactionsListForReading)
             {
                 if (f == folk)
                     continue;
-                FactionRelationKind kind = !f.IsPlayer && (f.HostileTo(Faction.OfPlayer) || f.def.PermanentlyHostileTo(folk.def)) ? FactionRelationKind.Hostile : FactionRelationKind.Neutral;
+                FactionRelationKind kind = def.permanentEnemy ? FactionRelationKind.Hostile : !f.IsPlayer && (f.HostileTo(Faction.OfPlayer) || f.def.PermanentlyHostileTo(folk.def)) ? FactionRelationKind.Hostile : FactionRelationKind.Neutral;
                 if (folk.RelationKindWith(f) != kind)
                 {
                     folk.SetRelation(new FactionRelation(f, kind));
@@ -86,11 +95,11 @@ namespace SloppyAdventures
             return "SlopAdv_Research".Translate(points.ToString("F0"), now.LabelCap);
         }
 
-        public static void Track(List<Pawn> woken)
+        public static void Track(List<Pawn> woken, System.Func<Pawn, int> plot)
         {
             foreach (Pawn p in woken)
                 if (p != null && !p.Dead && p.Faction != Faction.OfPlayer && !Me.people.Exists(s => s.pawn == p))
-                    Me.people.Add(new Sleeper { pawn = p, wait = Rand.RangeInclusive(GenDate.TicksPerDay / 4, GenDate.TicksPerDay * 3 / 4) });
+                    Me.people.Add(new Sleeper { pawn = p, plot = plot(p), wait = Rand.RangeInclusive(GenDate.TicksPerDay / 4, GenDate.TicksPerDay * 3 / 4) });
         }
 
         static bool Gone(Sleeper s)
@@ -125,6 +134,7 @@ namespace SloppyAdventures
                 saved = 0f;
                 Messages.Message(GiveResearch(share), MessageTypeDefOf.PositiveEvent);
             }
+            conspiracy.Tick(now);
             if (people.Count == 0)
                 return;
             // Also for those who have joined since.
@@ -134,6 +144,12 @@ namespace SloppyAdventures
                 if (weak != null && (!s.pawn.health.hediffSet.HasHediff(HediffDefOf.Plague) || s.pawn.health.immunity.GetImmunity(HediffDefOf.Plague) >= 0.6f))
                     s.pawn.health.RemoveHediff(weak);
             }
+            foreach (Sleeper s in people)
+                if (s.plot > 0 && s.pawn != null && !s.pawn.Dead && s.pawn.Faction == Faction.OfPlayer)
+                {
+                    conspiracy.Joined(s.pawn, s.plot == 1, now);
+                    s.plot = 0;
+                }
             people.RemoveAll(Gone);
             foreach (Sleeper s in people)
             {
@@ -188,6 +204,8 @@ namespace SloppyAdventures
                 if (up.Count < family.Count && !up.Exists(s => now - s.up > Patience))
                     continue;
                 float chance = 0.25f + (family.Exists(s => s.helped) ? 0.3f : 0f) + (family.Exists(s => s.pawn.skills.GetSkill(SkillDefOf.Medicine).Level >= 12) ? 0.35f : 0f);
+                if (family.Exists(s => s.plot > 0))
+                    chance = 0.85f;    // they have nowhere better to go, and they like what they see
                 bool ask = Rand.Chance(chance);
                 foreach (Sleeper s in up)
                     if (ask)
@@ -251,8 +269,10 @@ namespace SloppyAdventures
         {
             Scribe_Collections.Look(ref people, "people", LookMode.Deep);
             Scribe_Values.Look(ref saved, "saved");
+            Scribe_Deep.Look(ref conspiracy, "conspiracy");
             if (Scribe.mode != LoadSaveMode.PostLoadInit)
                 return;
+            conspiracy = conspiracy ?? new Conspiracy();
             people = people ?? new List<Sleeper>();
             people.RemoveAll(s => s == null || s.pawn == null);
         }

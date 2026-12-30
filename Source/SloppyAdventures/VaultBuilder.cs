@@ -109,6 +109,8 @@ namespace SloppyAdventures
                     IntVec3 at = s.Cell(room[0] + i, room[1] + j);
                     if (k.machine)
                         machines.Add(at);
+                    else if (k.skeleton)
+                        s.dead += Skeleton(at, map) ? 1 : 0;
                     else
                         Put(k.thing, at, k.rot, map, s);
                 }
@@ -205,10 +207,16 @@ namespace SloppyAdventures
                 if (c != door)
                     GenSpawn.Spawn(ThingMaker.MakeThing(wall, wall.MadeFromStuff ? ThingDefOf.Steel : null), c, map);
             Vault.PutDoor(AdvDefOf.SlopAdv_WeldedDoor, door, map);
-            GenSpawn.Spawn(AdvDefOf.SlopAdv_VaultHatch, rect.CenterCell, map);
+            Building_VaultHatch hatch = (Building_VaultHatch)GenSpawn.Spawn(AdvDefOf.SlopAdv_VaultHatch, rect.CenterCell, map);
             // Whoever welded it never went anywhere.
             GenStep_Vault.Skeleton(door + new IntVec3(1, 0, -1), map);
-            foreach (string s in new[] { "SlopAdv_Luggage", "SlopAdv_Luggage", "SlopAdv_Gurney", "SlopAdv_DripStand", "SlopAdv_Papers", "SlopAdv_OldChair", "SlopAdv_OldChair", "RubblePile", "RubblePile" })
+            bool betrayed = hatch.Vault.story == "Betrayal";
+            if (betrayed)
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(door + new IntVec3(0, 0, -4), 4.5f, true).Where(x => x.InBounds(map) && x.z < door.z && x.x != door.x && x.Standable(map))
+                    .InRandomOrder().Take(6).ToList())
+                    GenStep_Vault.Skeleton(c, map);
+            foreach (string s in betrayed ? new[] { "SlopAdv_Luggage", "SlopAdv_Luggage", "SlopAdv_Luggage", "SlopAdv_WhiteFlag", "SlopAdv_Papers", "AncientBarrel", "RubblePile", "RubblePile" }
+                : new[] { "SlopAdv_Luggage", "SlopAdv_Luggage", "SlopAdv_Gurney", "SlopAdv_DripStand", "SlopAdv_Papers", "SlopAdv_OldChair", "SlopAdv_OldChair", "RubblePile", "RubblePile" })
             {
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(s);
                 IntVec3 c;

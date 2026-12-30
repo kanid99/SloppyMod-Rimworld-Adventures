@@ -272,6 +272,53 @@ namespace SloppyAdventures
         }
     }
 
+    /// <summary>A gun or two that nobody came back for.</summary>
+    public class CompProperties_WeaponLocker : CompProperties_VaultTask
+    {
+        public CompProperties_WeaponLocker()
+        {
+            compClass = typeof(CompWeaponLocker);
+        }
+    }
+
+    public class CompWeaponLocker : CompVaultTask
+    {
+        bool empty;
+
+        public override bool Available
+        {
+            get { return !empty; }
+        }
+
+        public override void Done(Pawn by)
+        {
+            empty = true;
+            for (int n = Rand.RangeInclusive(1, 2); n > 0; n--)
+            {
+                ThingDef gun;
+                if (!DefDatabase<ThingDef>.AllDefsListForReading.Where(d => d.IsRangedWeapon && !d.weaponTags.NullOrEmpty() && !d.destroyOnDrop && d.equipmentType == EquipmentType.Primary
+                    && (d.techLevel == TechLevel.Industrial || d.techLevel == TechLevel.Spacer) && d.tradeability != Tradeability.None && d.BaseMarketValue > 150f && d.BaseMarketValue < 1600f)
+                    .TryRandomElementByWeight(d => d.techLevel == TechLevel.Spacer ? 0.5f : 1f, out gun))
+                    return;
+                Thing t = ThingMaker.MakeThing(gun, gun.MadeFromStuff ? GenStuff.DefaultStuffFor(gun) : null);
+                CompQuality q = t.TryGetComp<CompQuality>();
+                if (q != null)
+                    q.SetQuality(QualityUtility.GenerateQualityTraderItem(), ArtGenerationContext.Outsider);
+                GenPlace.TryPlaceThing(t, by.Position, parent.Map, ThingPlaceMode.Near);
+            }
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            return empty ? "SlopAdv_Empty".Translate().ToString() : null;
+        }
+
+        public override void PostExposeData()
+        {
+            Scribe_Values.Look(ref empty, "empty");
+        }
+    }
+
     /// <summary>A casket with somebody in it, and the tag they were given.</summary>
     public class Building_SleeperCasket : Building_CryptosleepCasket
     {
@@ -304,7 +351,9 @@ namespace SloppyAdventures
         {
             List<Pawn> woken = innerContainer.OfType<Pawn>().ToList();
             base.EjectContents();
-            GameComponent_Sleepers.Track(woken);
+            MapComponent_Vault v = Vault.At(this);
+            if (v != null)
+                v.Woke(woken);
             foreach (Pawn p in woken)
                 if (!p.Dead && p.health.hediffSet.HasHediff(HediffDefOf.Plague) && !p.health.hediffSet.HasHediff(AdvDefOf.SlopAdv_FeverWeakness))
                 {

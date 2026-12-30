@@ -12,6 +12,7 @@
     <defName>SlopAdv_Vault_PlagueHospital</defName>
     <label>sealed vault</label>
     <story>Quarantine</story>
+    <textKey>PlagueHospital</textKey>
     <size>(62,38)</size>
     <palette>SlopAdv_Palette_Hospital</palette>
     <rooms>

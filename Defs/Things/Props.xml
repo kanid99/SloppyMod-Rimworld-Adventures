@@ -410,6 +410,48 @@
   </ThingDef>
 
   <ThingDef ParentName="SlopAdv_Prop">
+    <defName>SlopAdv_WhiteFlag</defName>
+    <label>white flag</label>
+    <description>A bedsheet on a broom handle. There are eleven holes in it.</description>
+    <graphicData>
+      <texPath>SloppyAdventures/Props/WhiteFlag</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_FlatProp">
+    <defName>SlopAdv_Casings</defName>
+    <label>spent casings</label>
+    <description>Hundreds of them, swept into heaps by somebody tidy.</description>
+    <graphicData>
+      <texPath>SloppyAdventures/Props/Casings</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_Prop">
+    <defName>SlopAdv_MessTable</defName>
+    <label>mess table</label>
+    <description>Bolted steel, with the cups still on it.</description>
+    <graphicData>
+      <texPath>SloppyAdventures/Props/MessTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1.1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <costList><Steel>20</Steel></costList>
+  </ThingDef>
+
+  <ThingDef ParentName="SlopAdv_Prop">
     <defName>SlopAdv_Wreck_mri</defName>
     <label>wrecked MRI</label>
     <description>It hasn't worked for centuries. It can still be taken apart.</description>
