@@ -91,6 +91,24 @@ Out of orders, the foundry began to think, and is building itself a body in the 
 - The lesser core's failure can be foreseen: the reject bin holds earlier cores, each with a mind that came apart. The foundry is too hopeful to mention them.
 - The insane one is the boss fight, in a body that is nearly finished, with the line running wild round it.
 
+## Settled on 2026-12-30 (**decided**)
+- **The line** is built still first; moving conveyors and presses come as a second step.
+- **The boss.** In The Workers it's the foreman, who is the Overseer crane. In Building for Itself it's the insane robot. In The Last Order the Overseer
+  defends the line only if the player tries to cancel the order.
+- **The foreman's deal.** Agree to leave and never return, and he may send a reward regularly. Each month there's a small chance that somebody else
+  found the place and the foundry was shut down. The supplies stop, and all the player ever gets is a note that no more are coming.
+- **Afterwards** the foundry keeps affecting the colony (crates, collectors after steel), unless the player did something that shut it down.
+
+**Proposed numbers:** a crate every quadrum (15 days); 5% chance each time that it was the last. Going back breaks the deal at once.
+
+## Floor plan (proposed)
+![plan](../images/mech_foundry_plan.png)
+
+The line makes one loop: scrap yard, smelter, presses, assembly, paint, loading bay. The doors follow it, so walking the foundry is following a mech
+from scrap to finished. The loading bay's door to the scrap yard opens only from the loading bay side: the short way out.
+What stands in the last hall depends on the story: the consoles and landing doors for the relief ship; the forty bodies the workers left; or the body
+the foundry is building for itself. The way there is through the foreman's booth.
+
 ## Rooms
 Scrap yard (way in, crushers) - smelter - press line - assembly - paint shop - reject bin - foreman's booth - canteen that still lays 40
 places - parts store (loot) - loading bay - last hall.
