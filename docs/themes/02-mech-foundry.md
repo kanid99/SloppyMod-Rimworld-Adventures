@@ -74,13 +74,19 @@ Out of orders, the foundry began to think, and is building itself a body in the 
   - The AI alone: the human is gone, and the full mood penalty applies.
 - Either way the robot joins and is loyal for good. It has a mech's body but works like a human colonist. It needs no food, sleep or anything
   else, and has a permanent +200 mood so that its mood never needs managing.
+- Its weaknesses: repairs cost components or plasteel, and EMP stuns it like other mechs.
+- It looks like a mech. It can't wear clothes or armor, but it can use weapons.
+- It can die for good. Its AI core is unstable: if it ever loses power, the programming is lost, so there's nothing to recover or put in a new body.
+
 **Proposed:**
 - The two scans work like Biotech's ripscanner (kills) and softscanner (leaves the person sick for a while). Without Biotech the foundry has its own machine.
+- EMP only stuns it: the core has a small reserve that outlasts a pulse. Being destroyed is what cuts the power.
+- When it dies with both minds in it, the colony mourns the person a second time.
 - Nobody can tell beforehand which of the two will wake, and the foundry says so honestly.
 - Both minds: it keeps the human's name, skills, traits and family ties. AI alone: it picks a name, is very good at crafting and construction, and
   has to learn the rest from nothing.
 - Mood: worst for friends and family, mild for a hated prisoner, none for psychopaths. A volunteer is possible, and hurts less.
-- It's repaired, not doctored. No random inspirations, which a mood that high would otherwise bring on all the time.
+- No random inspirations, which a mood that high would otherwise bring on all the time.
 - Terminating it: the drive gives about one and a half average projects' worth, more than solving the puzzle does. It asks once, politely, not to be. Kind colonists mind.
 - The lesser core's failure can be foreseen: the reject bin holds earlier cores, each with a mind that came apart. The foundry is too hopeful to mention them.
 - The insane one is the boss fight, in a body that is nearly finished, with the line running wild round it.
