@@ -3,11 +3,11 @@
   <name>SloppyMods Adventures</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.adventures</packageId>
-  <modVersion>0.9.2</modVersion>
+  <modVersion>0.9.3</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Build 0.9.2
+  <description>Build 0.9.3
 
 Random adventures with designed dungeons, ruins, caverns and landmarks, each with a story to work out.
 

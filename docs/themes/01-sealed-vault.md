@@ -13,9 +13,8 @@ whether to open the caskets.
 gravship); the colony at home carries on meanwhile.
 
 ## The truth (one is rolled)
-All three look the same from outside: a welded door, dead crew, sleepers still in their caskets. The five clues sit in the
-same five places (guard post, medical bay, mess, family rooms, warden's office) but say different things. Any three are
-enough to tell. Some clues mislead on their own: every vault has at least one that fits two of the stories.
+Five clues sit in every vault; any three are enough to tell. Some mislead on their own. Each story has four vaults of its
+own (docs/images/, drawn by Source/Art/vault_plans.py); the plans show the heart of the vault, and rooms vary around it.
 
 ### 1. Quarantine
 **What happened.** Plague got in with the last families admitted. The vault's doctor found that
@@ -24,7 +23,7 @@ outside and died against it.
 **Clues.** Guard post: an admissions log with the last family circled. Medical bay: stripped of medicine, the morgue full,
 the doctor's chart of who was sick. Mess: tables pushed apart, one cup each. Family rooms: burned bedding, doors marked with
 paint. Warden's office: his last entry, and where the medicine went.
-**Looks like.** Betrayal, at first: locked in, bodies at the door.
+**Looks like.** Betrayal, at first: locked in, a body at the door.
 **Waking them.** About half have plague and will die without care. The doctor's chart says which caskets.
 - Best: wake the well ones first, or bring medicine and doctors and wake the sick a few at a time. The doctor's hidden
   stock (level 3, clue 5) covers about half of them.
@@ -32,21 +31,36 @@ paint. Warden's office: his last entry, and where the medicine went.
 - Leave them: nothing bad happens. They stay as they are, and the site can be come back to until the quest ends.
 **Reward for doing it well.** The doctor is among the sleepers: a strong medic, likely to ask to join.
 
+**Decided:** medical in theme and design.
+**Vaults (proposed).** ![plans](../images/vault_plans_quarantine.png)
+1. *The Plague Hospital.* One long corridor, wards on both sides, beds curtained off. Ward B's doors are chained.
+2. *The Cure Lab.* They were close to a cure. Finishing the vaccine in the lab (research and medicine) cures every sleeper.
+   Danger: test animals still loose; showers that lock and spray while the power is on.
+3. *The Rings.* Rings within rings, each through an airlock, the sick at the centre. Only one airlock door opens at a time.
+4. *The Sanatorium.* A pretty rest home round a garden, now wild. Scan suite and therapy rooms with the big wrecked machines.
+
 ### 2. Betrayal
-**What happened.** There were fewer caskets than people. The officers changed the list, put their own families in, and
-shut the rest out. The shut-out people welded the door so the officers could never leave.
-**Clues.** Guard post: two passenger lists that don't match. Medical bay: sedatives signed out by an officer. Mess: a
-petition with forty names. Family rooms: rooms still packed, with children's bags by the door. Warden's office: a letter of
-confession, never sent, and the true list.
-**Looks like.** Quarantine: sedatives, people kept apart.
-**Waking them.** Two groups sleep side by side: officers (armed, in the better caskets) and ordinary people who were put
-under by force as labour for later. The true list says who is who.
-- Best: wake the ordinary people and leave the officers under, or wake the officers one at a time and disarmed.
-- Careless: wake everyone. The officers claim the vault, its treasury and the party's gear; there's a fight, with innocent
-  people in the middle.
-- A deal: the lead officer will trade the treasury code for being let go. Accept, and the ordinary people think less of the player.
-**Reward for doing it well.** The most grateful sleepers of the three, so the best chance of recruits, and an officer to
-capture, ransom or put on trial.
+**Decided.** Skeletons lie outside the welded door: the people who were shut out. If the sleepers are let join, almost all
+of them betray the colony some time after they come home; a small chance that some take the colony's side.
+
+**What happened (proposed).** There wasn't room for everyone, so those inside shut the rest out and listened to them die.
+The people outside, with nothing left to do, welded the door so the others would never leave. Everyone asleep in there agreed to it.
+**Clues.** Skeletons at the door with cutting tools beside them; two passenger lists that don't match; a vote, recorded;
+children's bags on the wrong side; the door camera's log, played over and over by somebody.
+**What the sleepers say.** That the dead were raiders. They are friendly, skilled and grateful, and it's a lie. The clues show it.
+**If they join (numbers proposed).** 85-90% are in on it; the rest are ashamed of what they did. For 10-25 days they work well.
+Then, when several are awake and near weapons, they strike together: take the armory, open the gates, shut colonists in or out.
+- Warning signs: they always eat together, stop talking when others come in, ask who holds the keys. A good warden or a
+  talk with one of the ashamed ones can bring it out early.
+- When it starts, the ashamed ones fight for the colony. Now and then one comes the night before and tells.
+- The fewer that joined, the longer they wait, and three or fewer may simply rob the place and go.
+**Other endings.** Leave them; wake and rob them; take them prisoner (they can be turned, slowly, one by one); bury the dead
+outside, which lifts the party's mood.
+**Vaults (proposed).** ![plans](../images/vault_plans_betrayal.png)
+1. *Two Classes.* Crowded bunks by the door, then a guarded gate, then a ballroom, wine and suites for a few.
+2. *The Last Platform.* An underground station. The queue still stands at the gates as skeletons, tickets in hand.
+3. *The Fort.* The guns point outward at a killing ground. The dead weren't soldiers.
+4. *The Lottery.* Places were drawn in the assembly hall. The machine was rigged, and the draw room shows how.
 
 ### 3. One of them isn't right
 **What happened.** Somebody was killed every few nights, always behind locked doors. They tested everyone twice; the results
@@ -55,20 +69,40 @@ didn't agree. The warden decided that if nobody could find it, nobody would leav
 people, one name different. Mess: tally marks, and places laid for people already dead. Family rooms: furniture against the
 insides of the doors, scratches on the outsides. Warden's office: his list of suspects, down to three.
 **Looks like.** Quarantine: tests, isolation, a morgue.
-**Waking them.** One sleeper is it. With Anomaly: a metalhorror carrier. Without: a killer who joins in as a normal, helpful
-person and strikes later.
-- Best: find all five clues. They cut the suspects to three, then two, then one: every clue rules people out, and the
-  player has to put them together. The game never prints the answer. Destroy or leave that casket.
-- Careless: wake everyone. Nothing happens, and that's the point. It leaves with the others, or asks to join. Days later
-  somebody at home is found dead.
-- Partly sure: wake only the ones who are ruled out, or hold suspects as prisoners and test them. Anomaly's blood test works
-  on a metalhorror; without it, a good doctor or a long talk with a warden can trip up the killer.
-- Get it wrong: destroying an innocent's casket is murder. The rest will know, and so will the party (mood).
-**Reward for doing it well.** Everyone else lives, and the warden's sealed evidence case (rolled: Anomaly study material, or
-a rare weapon he meant to use).
+**Decided:** any of Anomaly's threats can be used, and it can follow the party home: a random event some time after they get
+back, perhaps while everyone sleeps, when it simply turns up and starts killing.
+
+**What it can be (proposed; one is rolled, and the clues, bodies and vault fit it).**
+| Threat | What the clues say | At home |
+|---|---|---|
+| Metalhorror | test results that disagree | hidden in somebody, bursts out at night |
+| Revenant | people found asleep who never wake; nobody saw anything | comes unseen, one victim a night |
+| Sightstealers | footprints with nobody in them | a pack in the bedrooms |
+| Fleshbeasts | a sleeper who was always hungry | splits out of the one who carried it |
+| Noctols | lamps hoarded, all broken at once | the lights go out first |
+| Devourer or gorehulk | bodies missing, or full of spines | breaks in through a wall |
+| Ghoul | somebody loved kept it, and fed it | tears out of its casket or room |
+| Unnatural corpse | the same dead face as someone still alive | the body of a colonist who isn't dead |
+| Golden cube | people who stopped working and only sat | carried home as treasure |
+| No Anomaly | a human killer | stabs people in their beds |
+
+**Waking them.** All five clues rule people out until one is left; the game never prints the answer.
+- Best: leave or destroy that casket. Destroy an innocent's and it's murder: the rest know, and so does the party.
+- Otherwise: it plays along, leaves, or asks to join.
+**Following home (numbers proposed).**
+- It follows if it was woken, or carried home. If its casket stays shut or is destroyed, it can't.
+- 3-12 days after the party is back, at night, once most of the colony is asleep. It starts indoors, beside a sleeper.
+- One warning a day or two before: a door found open, animals uneasy, a light out. No letter until somebody wakes or is hurt.
+- Strength follows the colony, not the vault, so it's a fright and not the end. Mod option: on, off, or with a letter.
+**Reward for doing it well.** Everyone else lives, and the warden's evidence case: Anomaly study material or a rare weapon.
+**Vaults (proposed).** ![plans](../images/vault_plans_not_right.png)
+1. *The Barricades.* Every door is blocked from inside, so the way round is through holes torn in the walls. Something made them.
+2. *The Watchtower.* A ring of glass cells round one lit room where they took turns watching. One cell's glass broke outward.
+3. *The Twins.* Two halves, exact mirrors, except for a few things. Whatever differs is a clue. Two sets of the same sleepers.
+4. *The Dig.* They broke into something below while building. The shaft was filled in, from below.
 
 ## Being fair
-Waking the sleepers can go badly, but only for a player who skipped the clues (proposed). The casket screen says how much is
+Waking the sleepers can go badly (decided for stories 2 and 3); the clues always make it possible to see it coming (proposed). The casket screen says how much is
 known: "You don't know why they were sealed in" / "You have a theory" / "You're sure".
 Text varies: names, jobs and family ties come from the sleepers really generated in the caskets, so clues are about them.
 
