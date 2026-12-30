@@ -35,8 +35,9 @@ paint. Warden's office: his last entry, and where the medicine went.
 **Vaults (proposed).** ![plans](../images/vault_plans_quarantine.png)
 1. *The Plague Hospital.* One long corridor, wards on both sides, beds curtained off. Ward B's doors are chained.
 2. *The Cure Lab.* They were close to a cure. Finishing the vaccine in the lab (research and medicine) cures every sleeper.
+   The injector can be stolen instead: see 01-vault-moods.md.
    Danger: test animals still loose; showers that lock and spray while the power is on.
-3. *The Rings.* Rings within rings, each through an airlock, the sick at the centre. Only one airlock door opens at a time.
+3. *The Rings.* Rings within rings, each through an airlock, the caskets at the centre round one bed. Only one airlock door opens at a time.
 4. *The Sanatorium.* A pretty rest home round a garden, now wild. Scan suite and therapy rooms with the big wrecked machines.
 
 ### 2. Betrayal
@@ -89,7 +90,7 @@ back, perhaps while everyone sleeps, when it simply turns up and starts killing.
 **Waking them.** All five clues rule people out until one is left; the game never prints the answer.
 - Best: leave or destroy that casket. Destroy an innocent's and it's murder: the rest know, and so does the party.
 - Otherwise: it plays along, leaves, or asks to join.
-**Following home (numbers proposed).**
+**Following home (it only follows if woken or carried back: decided; numbers proposed).**
 - It follows if it was woken, or carried home. If its casket stays shut or is destroyed, it can't.
 - 3-12 days after the party is back, at night, once most of the colony is asleep. It starts indoors, beside a sleeper.
 - One warning a day or two before: a door found open, animals uneasy, a light out. No letter until somebody wakes or is hurt.

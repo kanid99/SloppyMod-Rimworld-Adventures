@@ -8,6 +8,10 @@
 - Themes mostly fit RimWorld, with fantasy, hard sci-fi and horror among them.
 - Themes are designed one at a time.
 - Medical Solutions' artwork may be used as props in ruins.
+- Every place is decorated to fit its theme and mood (docs/PROPS.md lists what's needed).
+- Solving an adventure's puzzle gives a random amount of progress on whatever the colony is researching.
+  Proposed: 10-30% of that project; kept for the next one if nothing is being researched. "Solved" means the player names the right
+  story when asked, before acting on it. One try, so guessing isn't free.
 
 ## Proposed: how an adventure is made
 
@@ -19,7 +23,7 @@
 
 ## Themes
 
-1. Sealed Vault (first draft: themes/01-sealed-vault.md)  2. Mech Foundry  3. Hive Cathedral  4. The Last Broadcast
+1. Sealed Vault (themes/01-sealed-vault.md, 01-vault-moods.md)  2. Mech Foundry  3. Hive Cathedral  4. The Last Broadcast
 5. Pirate King's Hoard  6. The Fallen Noble  7. Toxic Works  8. Crypt of the First King  9. The Dragon's Mountain
 10. The Sunken Temple  11. The Witch's Wood  12. Dwarfhold  13. The Living Labyrinth  14. The Archotech Oracle
 15. Derelict Station  16. Generation Ship  17. The Clone Lab  18. Reactor Zero  19. The Quiet AI  20. Frozen Expedition
