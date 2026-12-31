@@ -36,8 +36,22 @@ the jelly feeding her), not shooting at her. In every story she can also be left
 Proposed: a young queen can be carried home as an egg. Raised, she gives jelly; neglected, she becomes an infestation.
 
 ## Material
-In the game's files: insect sludge, egg sacs (they glow), insect cocoons, burrow walls, the insect lair entrance, hives, jelly. To check: whether Odyssey's own lair boss can be used, so
-that this queen is clearly something else. New art: the giant queen, tunnel pillars, jelly wells, human cocoons, the ore lift.
+**The owner has Vanilla Factions Expanded - Insectoids 2** and suggested using it (2026-12-31). It supports 1.7 and only needs Vanilla Expanded Framework, which this mod already does.
+Proposed: make it required, for the same reason as the other dependencies. Everything is pointed to by name, never copied.
+
+| What it has | Used here as |
+|---|---|
+| Glow pod spires (3x3), glow pod formations, large glow pods | the pillars and candles of the cathedral |
+| Hivestone, jelly and royal jelly walls; hive doors | the building itself, richer the nearer the queen |
+| Creep, jellyfloor, royal jellyfloor (slow everyone but insects) | the ground; the way in teaches it, the nave is all royal |
+| Royal insect jelly, with its addiction and a withdrawal that stops the immune system | **Serving**: what was in the crew's food, and why bringing them home is dangerous |
+| Pherocores: organs that let ancient civilizations control hives | the scent rule's real source, and the prize: hold one and the hive listens |
+| Queen, royal caste, patriarch, empress; workers, hunters and defenders | her court. Workers ignore the party, defenders don't |
+| Thornworm, thornspitter, vilelobber; thornpods | the guards that stand still, along the ways one shouldn't take |
+| Jelly farms, morphers, cocoons, burrows of three sizes | jelly wells, larder, nursery, the tunnels |
+
+From the game: insect sludge, egg sacs, burrow walls, the insect lair entrance. Odyssey also has a hive queen of its own, and Insectoids 2 calls its queen a princess when Odyssey is
+there. So ours must be plainly above both: older, and part of the building. New art still needed: the giant queen, human cocoons, the ore lift.
 
 ## Open questions for the owner
-1. The crew: all three stories, one at random each time? 2. Scent as the main rule? 3. Can the queen be reasoned with, or is she an animal? 4. How is the place found?
+1. The crew: all three stories, one at random each time? 2. Scent as the main rule? 3. Can the queen be reasoned with, or is she an animal? 4. How is the place found? 5. Require Insectoids 2?

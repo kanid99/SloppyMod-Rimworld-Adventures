@@ -21,7 +21,7 @@
 3. Design theme 3, Hive Cathedral, with the owner: started 2026-12-31.
 
 ## Waiting for the owner
-- Hive Cathedral: the four open questions at the end of docs/themes/03-hive-cathedral.md.
+- Hive Cathedral: the five open questions at the end of docs/themes/03-hive-cathedral.md.
 - The 29 decisions in docs/DECISIONS.md: keep, or "undo N".
 - The foundry's numbers: a crate every 15 days, 5% chance each time that it was the last.
 - Automatic GitHub Releases for this repo, as Crash Landing Expansion has? Offered, not answered.

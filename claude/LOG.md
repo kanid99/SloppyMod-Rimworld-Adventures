@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 - The owner asked to start designing the Hive Cathedral. First draft written: three fates for the crew, scent, the queen, the rooms. Nothing in it is decided yet.
+- The owner pointed out they have Insectoids 2. Read its 1.7 files: it covers most of the scenery, the scent rule (pherocores) and the serving story (royal jelly addiction).
 
 ## 2026-12-30
 - **Evening.** Set up this folder. Recovered the 25 themes' descriptions, which had only been in the chat.

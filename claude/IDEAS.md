@@ -81,3 +81,6 @@ Claude's suggested order: 1, 3, 8, 15, 24, because each needs something new (loc
 | Scent: jelly makes insects ignore you; fire, shots and blood wear it off | proposed | designing |
 | A queen too big to move, beaten through the room or left alive | proposed | designing |
 | Bringing an egg home | proposed | designing |
+| Building it from Vanilla Factions Expanded - Insectoids 2 | owner | designing |
+| Pherocore: hold it and the hive listens | proposed | designing |
+| The serving crew are addicted to royal jelly; withdrawal stops their immune system | proposed | designing |
