@@ -9,7 +9,7 @@ Suggested by Claude on 2026-12-30 at the owner's request; the owner chose to go 
 |---|---|---|---|
 | 1 | The Sealed Vault | A shelter whose cryptosleepers never woke. Someone locked it from the outside. | 3 of 12 vaults built |
 | 2 | Mech Foundry | A buried factory still building war machines for a war that's long over. | designed |
-| 3 | Hive Cathedral | A cavern of insect tunnels around a giant queen, with a lost mining crew inside. | idea, next to design |
+| 3 | Hive Cathedral | A cavern of insect tunnels around a giant queen, with a lost mining crew inside. | designing |
 | 4 | The Last Broadcast | A distress call from an outpost that fell 40 years ago. | idea |
 | 5 | Pirate King's Hoard | A trapped cave stronghold, with his heirs racing you to the treasure. | idea |
 | 6 | The Fallen Noble | An Empire estate in ruins, its guards still loyal to a dead lord. | idea |
@@ -73,3 +73,11 @@ Claude's suggested order: 1, 3, 8, 15, 24, because each needs something new (loc
 | Terminating it for a data drive full of research | owner | designed |
 | A lesser core, and it goes insane | owner | designed |
 | Moving conveyors and presses | proposed, agreed as the second step | designed |
+
+## Hive Cathedral (docs/themes/03-hive-cathedral.md)
+| Idea | From | Status |
+|---|---|---|
+| The crew's fate: trapped, serving the queen, or feeding her strangers | proposed | designing |
+| Scent: jelly makes insects ignore you; fire, shots and blood wear it off | proposed | designing |
+| A queen too big to move, beaten through the room or left alive | proposed | designing |
+| Bringing an egg home | proposed | designing |

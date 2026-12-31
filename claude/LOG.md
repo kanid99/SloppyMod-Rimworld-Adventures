@@ -1,5 +1,8 @@
 # Log, newest first
 
+## 2026-12-31
+- The owner asked to start designing the Hive Cathedral. First draft written: three fates for the crew, scent, the queen, the rooms. Nothing in it is decided yet.
+
 ## 2026-12-30
 - **Evening.** Set up this folder. Recovered the 25 themes' descriptions, which had only been in the chat.
 - **Evening.** The owner's first start with the mod: about 30 red errors from the clues and the generator. Fixed in 0.9.26.
