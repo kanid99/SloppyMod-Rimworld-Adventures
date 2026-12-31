@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1. Sealed Vault | yes, 12 vaults | 3 of 12 | no |
 | 2. Mech Foundry | yes, with floor plan | no | no |
-| 3. Hive Cathedral | nearly: stories, rooms and floor plan; three small questions open | no | no |
+| 3. Hive Cathedral | yes, with floor plan | no | no |
 | 4-25 | one line each | no | no |
 
 ## Known and not known
@@ -18,10 +18,9 @@
 1. The owner tries a vault: development mode, debug actions, "SloppyMods Adventures", "Vault hatch here...". Fix what turns up.
 2. Build the Mech Foundry, the line still at first, moving conveyors and presses second (decided).
    Order: the stray and the trail; the mechanitor's way; the foundry map; the three stories; what happens afterwards.
-3. Design theme 3, Hive Cathedral, with the owner: started 2026-12-31.
+3. Build the Hive Cathedral after the foundry, or design theme 4, The Last Broadcast, with the owner.
 
 ## Waiting for the owner
-- Hive Cathedral: the three open questions at the end of docs/themes/03-hive-cathedral.md.
 - The 29 decisions in docs/DECISIONS.md: keep, or "undo N".
 - The foundry's numbers: a crate every 15 days, 5% chance each time that it was the last.
 - Automatic GitHub Releases for this repo, as Crash Landing Expansion has? Offered, not answered.

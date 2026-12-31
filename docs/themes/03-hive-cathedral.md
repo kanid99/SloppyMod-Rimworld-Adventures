@@ -1,4 +1,4 @@
-# 3. The Hive Cathedral (designing, started 2026-12-31; proposed unless marked decided)
+# 3. The Hive Cathedral (designed 2026-12-31; proposed unless marked decided)
 
 A cavern as big as a church, built by insects, with one ancient queen at the far end. A mining crew broke into it and called for help. The player finds out
 what became of them, then decides what happens to them and to her.
@@ -9,6 +9,9 @@ what became of them, then decides what happens to them and to her.
 - Whether the queen is an animal or can think: it can be either, and both can be right. (How: see The queen.)
 - It's found through the miners' distress call.
 - Vanilla Factions Expanded - Insectoids 2 is required. Everything of its is pointed to by name, never copied.
+- The player may take the dark choice and keep feeding her for rewards; the colony hates it.
+- One of her eggs can be brought home: it gives jelly if looked after, and becomes an infestation if not.
+- The queen is a tough fight, not one of the hardest in the game, and harder for a party that goes in shooting.
 
 **Left to Claude:** the owner wasn't sure about scent as the main rule and says storylines are out of his element. So scent goes in as described here, small enough to take out, and is
 judged by playing it.
@@ -89,6 +92,3 @@ works from inside. In Trapped, the miners are behind the fall beside it.
 Glow pod spires as pillars; hivestone, jelly and royal jelly walls; hive doors; creep, jellyfloor and royal jellyfloor; royal insect jelly; pherocores; queen, patriarch and royal caste as her court;
 thornworms, thornspitters and thornpods; jelly farms, cocoons and burrows. From the game: insect sludge, egg sacs, the insect lair entrance.
 Odyssey has a hive queen of its own, and Insectoids 2 calls its queen a princess then, so ours must be plainly above both. New art: the giant queen, human cocoons, the jelly pipes, the ore lift.
-
-## Open questions for the owner
-1. May the player keep feeding her (the dark choice)? 2. Can the egg be brought home? 3. How hard should the queen be?

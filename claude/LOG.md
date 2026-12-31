@@ -4,6 +4,7 @@
 - The owner asked to start designing the Hive Cathedral. First draft written: three fates for the crew, scent, the queen, the rooms. Nothing in it is decided yet.
 - The owner pointed out they have Insectoids 2. Read its 1.7 files: it covers most of the scenery, the scent rule (pherocores) and the serving story (royal jelly addiction).
 - The owner agreed to the three stories, the distress call and requiring Insectoids 2, and said the queen can be either animal or mind. Unsure about scent and storylines, so those are Claude's to propose. Full design and floor plan written.
+- The owner agreed to the dark deal, the egg and a tough queen. The Hive Cathedral is designed.
 
 ## 2026-12-30
 - **Evening.** Set up this folder. Recovered the 25 themes' descriptions, which had only been in the chat.

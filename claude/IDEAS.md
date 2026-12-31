@@ -9,7 +9,7 @@ Suggested by Claude on 2026-12-30 at the owner's request; the owner chose to go 
 |---|---|---|---|
 | 1 | The Sealed Vault | A shelter whose cryptosleepers never woke. Someone locked it from the outside. | 3 of 12 vaults built |
 | 2 | Mech Foundry | A buried factory still building war machines for a war that's long over. | designed |
-| 3 | Hive Cathedral | A cavern of insect tunnels around a giant queen, with a lost mining crew inside. | designing |
+| 3 | Hive Cathedral | A cavern of insect tunnels around a giant queen, with a lost mining crew inside. | designed |
 | 4 | The Last Broadcast | A distress call from an outpost that fell 40 years ago. | idea |
 | 5 | Pirate King's Hoard | A trapped cave stronghold, with his heirs racing you to the treasure. | idea |
 | 6 | The Fallen Noble | An Empire estate in ruins, its guards still loyal to a dead lord. | idea |
@@ -85,4 +85,5 @@ Claude's suggested order: 1, 3, 8, 15, 24, because each needs something new (loc
 | The Voice, a miner who speaks for the queen, truly or not, and can be tested | proposed | designing |
 | The serving crew are addicted to royal jelly and need weaning | proposed | designing |
 | The pherocore as the prize | proposed | designing |
-| The egg brought home; keeping the deal and feeding her | proposed | designing |
+| The egg brought home; keeping the deal and feeding her | proposed, agreed | designed |
+| A tough queen, harder if the party goes in shooting | proposed, agreed | designed |
