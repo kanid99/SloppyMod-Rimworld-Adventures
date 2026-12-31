@@ -1,4 +1,4 @@
-# 2. The Mech Foundry (proposed unless marked decided)
+# 2. The Mech Foundry (designed 2026-12-30; proposed unless marked decided)
 
 A factory under a hill that has never stopped. Every few days it finishes something and sends it out. The player finds out who it's
 still working for, then chooses what happens to the line.
@@ -138,7 +138,5 @@ Components, plasteel, one finished prototype weapon. Kept running by agreement, 
 Borrowed: the game's rusted machinery (`AncientLargeMechGestator`, `AncientCraneArm`, `AncientCraneColumn`, `AncientExcavator`, `AncientMachine`,
 `AncientPipes`), Production module benches. New: conveyor (straight, corner), press (up, down), the Overseer on its rails.
 
-## Questions for the owner
-1. Three stories as above, or should one be friendlier or nastier?
-2. Moving conveyors and presses are the most work in here. Worth it, or a still factory with the same rooms?
-3. Should a foundry left running keep mattering (crates, collectors), or be over when the quest is?
+## Questions, answered by the owner
+1. The three stories stay, with the changes above. 2. A still factory first, moving conveyors and presses second. 3. It keeps mattering afterwards, unless shut down.

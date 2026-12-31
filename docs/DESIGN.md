@@ -34,7 +34,9 @@ Not run in the game yet. The other nine vaults are designed only, and so are the
 
 ## Themes
 
-1. Sealed Vault (themes/01-sealed-vault.md, 01-vault-moods.md)  2. Mech Foundry (themes/02-mech-foundry.md, proposed)  3. Hive Cathedral  4. The Last Broadcast
+What each one is about, and how far it has got: ../claude/IDEAS.md.
+
+1. Sealed Vault (themes/01-sealed-vault.md, 01-vault-moods.md)  2. Mech Foundry (themes/02-mech-foundry.md, designed)  3. Hive Cathedral  4. The Last Broadcast
 5. Pirate King's Hoard  6. The Fallen Noble  7. Toxic Works  8. Crypt of the First King  9. The Dragon's Mountain
 10. The Sunken Temple  11. The Witch's Wood  12. Dwarfhold  13. The Living Labyrinth  14. The Archotech Oracle
 15. Derelict Station  16. Generation Ship  17. The Clone Lab  18. Reactor Zero  19. The Quiet AI  20. Frozen Expedition

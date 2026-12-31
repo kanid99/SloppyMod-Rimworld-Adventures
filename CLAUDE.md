@@ -13,6 +13,12 @@ Same rules as the other SloppyMods repositories:
 - Once there is C#, commit the compiled `Assemblies/Adventures.dll` in the same commit as any code change.
 - Keep `packageId` (`sloppymod.adventures`) unchanged. Def names are prefixed `SlopAdv_`; the namespace is `SloppyAdventures`.
 
+## Notes and progress (the owner's standing instruction)
+
+- `claude/` holds the ideas with their status, where the project is, what's next, a log and the tools. Read `claude/README.md` first in a new session.
+- Keep it up to date without being asked: write down the owner's ideas and answers in the same turn, and update STATUS.md and LOG.md before finishing. Push,
+  because the workspace can disappear. The repository is public: nothing personal goes in.
+
 ## This mod
 
 - `docs/DESIGN.md` is the plan and the list of themes; each theme has its own file in `docs/themes/`. Keep "decided"

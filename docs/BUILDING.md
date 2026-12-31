@@ -1,5 +1,7 @@
 # Building and checking
 
+All of it at once: `claude/tools/check.sh`.
+
     dotnet build Source/SloppyAdventures -c Release -p:GameRefs=<folder with Assembly-CSharp.dll and UnityStubs.dll>
     python3 Source/Tools/make_props.py            # Defs/Things/Props.xml and its textures
     python3 Source/Art/draw_doors.py              # doors, casket tag, cabinet

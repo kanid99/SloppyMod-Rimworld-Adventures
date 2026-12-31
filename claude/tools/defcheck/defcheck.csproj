@@ -1,0 +1,2 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><NoWarn>CS1701;CS1702</NoWarn><AllowUnsafeBlocks>true</AllowUnsafeBlocks><GenerateDependencyFile>false</GenerateDependencyFile></PropertyGroup>
+<ItemGroup><Reference Include="$(GameRefs)/*.dll"/><Reference Include="$(MSBuildThisFileDirectory)../../../Assemblies/Adventures.dll"/></ItemGroup></Project>
