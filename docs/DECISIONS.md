@@ -47,3 +47,10 @@ Decisions Claude made alone while the owner was away (2026-12-30, from 16:14). S
 27. **Stopped adding vaults at three** until one has been played: they share the same code, so one mistake would be in all of them.
 28. **Mech Foundry drafted** (themes/02-mech-foundry.md) as a proposal only, with three questions at the end.
 29. **Gemini not used this time.** The game's ruins, the furniture mods and our own drawings covered everything the three vaults needed.
+
+Alone again on 2026-12-31, from 15:41, when the owner asked for as much designing as possible.
+
+30. **Five themes drafted, in list order** (4 to 8), rather than the earlier suggestion of 8, 15 and 24 next. They need less that's new, and reuse more of what's built.
+31. **One main rule for each theme**, and a page of rules common to all (docs/DESIGN.md).
+32. **The Fallen Noble is only offered with Royalty.** The others work without any DLC but Odyssey.
+33. **Nothing was built.** The three vaults still come first.

@@ -1,6 +1,6 @@
 # Ideas and their status
 
-**idea** (one line) > **designing** > **designed** > **built** (compiles, checked outside the game) > **tested** (seen working in the game). Also **parked** and **dropped**.
+**idea** (one line) > **draft** (written by Claude, the owner hasn't read it) or **designing** (with the owner) > **designed** > **built** (compiles, checked outside the game) > **tested** (seen working in the game). Also **parked** and **dropped**.
 
 ## The 25 themes
 Suggested by Claude on 2026-12-30 at the owner's request; the owner chose to go through them one at a time.
@@ -10,11 +10,11 @@ Suggested by Claude on 2026-12-30 at the owner's request; the owner chose to go 
 | 1 | The Sealed Vault | A shelter whose cryptosleepers never woke. Someone locked it from the outside. | 3 of 12 vaults built |
 | 2 | Mech Foundry | A buried factory still building war machines for a war that's long over. | designed |
 | 3 | Hive Cathedral | A cavern of insect tunnels around a giant queen, with a lost mining crew inside. | designed |
-| 4 | The Last Broadcast | A distress call from an outpost that fell 40 years ago. | idea |
-| 5 | Pirate King's Hoard | A trapped cave stronghold, with his heirs racing you to the treasure. | idea |
-| 6 | The Fallen Noble | An Empire estate in ruins, its guards still loyal to a dead lord. | idea |
-| 7 | Toxic Works | A flooded waste plant where the workers adapted instead of leaving. | idea |
-| 8 | Crypt of the First King | A tribal tomb with stone puzzles, traps and honor guards in ancient caskets. | idea |
+| 4 | The Last Broadcast | A distress call from an outpost that fell 40 years ago. | draft |
+| 5 | Pirate King's Hoard | A trapped cave stronghold, with his heirs racing you to the treasure. | draft |
+| 6 | The Fallen Noble | An Empire estate in ruins, its guards still loyal to a dead lord. | draft |
+| 7 | Toxic Works | A flooded waste plant where the workers adapted instead of leaving. | draft |
+| 8 | Crypt of the First King | A tribal tomb with stone puzzles, traps and honor guards in ancient caskets. | draft |
 | 9 | The Dragon's Mountain | A huge gene-made beast asleep on generations of loot. Stealth pays. | idea |
 | 10 | The Sunken Temple | Half-flooded halls where opening a gate drains one wing and floods another. | idea |
 | 11 | The Witch's Wood | A psychic hermit in a forest whose paths keep changing. | idea |
