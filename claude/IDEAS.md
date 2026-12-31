@@ -77,10 +77,12 @@ Claude's suggested order: 1, 3, 8, 15, 24, because each needs something new (loc
 ## Hive Cathedral (docs/themes/03-hive-cathedral.md)
 | Idea | From | Status |
 |---|---|---|
-| The crew's fate: trapped, serving the queen, or feeding her strangers | proposed | designing |
-| Scent: jelly makes insects ignore you; fire, shots and blood wear it off | proposed | designing |
-| A queen too big to move, beaten through the room or left alive | proposed | designing |
-| Bringing an egg home | proposed | designing |
-| Building it from Vanilla Factions Expanded - Insectoids 2 | owner | designing |
-| Pherocore: hold it and the hive listens | proposed | designing |
-| The serving crew are addicted to royal jelly; withdrawal stops their immune system | proposed | designing |
+| Three fates for the crew, one at random: Trapped, Serving, Feeding Her | proposed, agreed | designed |
+| Found through the miners' distress call | proposed, agreed | designed |
+| The queen may be an animal or may think, and both can be right | owner | designed |
+| Building it from Vanilla Factions Expanded - Insectoids 2, as a requirement | owner | designed |
+| Scent: jelly makes insects ignore you; fire, shots and blood wear it off | proposed; the owner isn't sure, so it's judged by playing | designing |
+| The Voice, a miner who speaks for the queen, truly or not, and can be tested | proposed | designing |
+| The serving crew are addicted to royal jelly and need weaning | proposed | designing |
+| The pherocore as the prize | proposed | designing |
+| The egg brought home; keeping the deal and feeding her | proposed | designing |
